@@ -1,0 +1,2955 @@
+{
+  "config": {
+    "version": "v5.0",
+    "host": "127.0.0.1",
+    "port": 54652,
+    "broker_pid": 27160,
+    "broker_name": null,
+    "target_mode": "mock",
+    "iterations": 30,
+    "duration_s": null,
+    "random_seed": 20260521,
+    "wait_ms": 300,
+    "explore_prob": 0.4,
+    "high_threshold": 0.25,
+    "age_threshold": 3,
+    "max_high_queue": 64,
+    "seeds_per_packet": 6,
+    "boundary_prob": 0.05,
+    "confirm_high_priority": true,
+    "confirm_times": 3,
+    "packet_mutation_prob": 0.5,
+    "p1_boundary": 0.4,
+    "p2_dependency": 0.35,
+    "p3_properties": 0.25,
+    "p4_transition": 0.5,
+    "p5_violation": 0.5,
+    "sequence_length": 3,
+    "mutate_sequence_max": 6,
+    "epsilon": 0.05,
+    "learning_rate": 0.1,
+    "operator_window": 20,
+    "weight_mem": 0.4,
+    "weight_fd": 0.3,
+    "weight_cpu": 0.3,
+    "mem_noise_bytes": 51200,
+    "cpu_noise": 0.01,
+    "mem_ref_bytes": 1048576,
+    "fd_ref": 8,
+    "cpu_ref": 0.2,
+    "monitor_interval_ms": 500,
+    "topic_min_depth": 1,
+    "topic_max_depth": 6,
+    "topic_p_plus": 0.1,
+    "topic_p_sharp": 0.05,
+    "topic_publish_delay_ms": 60,
+    "sync_channel": "smf:topic_channel",
+    "sync_session": "smf_session",
+    "redis_url": null,
+    "sync_interval_ms": 0,
+    "llm_base_url": "https://api.openai.com/v1",
+    "llm_model": "gpt-4o",
+    "llm_api_key": null,
+    "llm_temperature": 0.2,
+    "llm_rounds": 3,
+    "llm_timeout": 60.0,
+    "offline": true,
+    "mock_leak_bytes": 786432,
+    "mock_log_path": null,
+    "runtime_dir": "runtime",
+    "report_prefix": "smf_report",
+    "verbose": false
+  },
+  "target": {
+    "host": "127.0.0.1",
+    "port": 54652,
+    "pid": 27160,
+    "monitor": {
+      "pid": 27160,
+      "source": "win32",
+      "psutil": false,
+      "process_name": null,
+      "samples": 148
+    },
+    "agents": {
+      "publisher_connected": false,
+      "subscriber_connected": false,
+      "publisher_responses": 0,
+      "subscriber_responses": 0,
+      "setup_error": null
+    }
+  },
+  "started_at": 1795704343.8325484,
+  "elapsed_s": 29.305,
+  "iterations": 30,
+  "stopped_reason": "completed",
+  "corpus": {
+    "size": 74,
+    "types": [
+      "AUTH",
+      "CONNECT",
+      "DISCONNECT",
+      "PINGREQ",
+      "PINGRESP",
+      "PUBACK",
+      "PUBCOMP",
+      "PUBLISH",
+      "PUBREC",
+      "PUBREL",
+      "SUBACK",
+      "SUBSCRIBE",
+      "UNSUBACK",
+      "UNSUBSCRIBE"
+    ]
+  },
+  "operator_counts": {
+    "P2_dependency": 5,
+    "P5_violation": 4,
+    "P4_transition": 11,
+    "P3_properties": 2,
+    "P1_boundary": 8
+  },
+  "scenario_counts": {
+    "publish": 11,
+    "sequence": 15,
+    "subscribe": 4
+  },
+  "scheduler": {
+    "stats": {
+      "rounds": 27,
+      "exploration": 16,
+      "exploitation": 14,
+      "promotions": 19,
+      "aged_out": 13,
+      "avg_score": 0.238242,
+      "max_score": 0.458333
+    },
+    "original": {
+      "total": 74,
+      "by_type": {
+        "v5.0/AUTH": 6,
+        "v5.0/CONNECT": 6,
+        "v5.0/DISCONNECT": 6,
+        "v5.0/PINGREQ": 1,
+        "v5.0/PINGRESP": 1,
+        "v5.0/PUBACK": 6,
+        "v5.0/PUBCOMP": 6,
+        "v5.0/PUBLISH": 6,
+        "v5.0/PUBREC": 6,
+        "v5.0/PUBREL": 6,
+        "v5.0/SUBACK": 6,
+        "v5.0/SUBSCRIBE": 6,
+        "v5.0/UNSUBACK": 6,
+        "v5.0/UNSUBSCRIBE": 6
+      }
+    },
+    "high": {
+      "size": 6,
+      "capacity": 64,
+      "promotions": 19,
+      "evictions": 0,
+      "aged_out": 13,
+      "top": [
+        {
+          "seed_id": "b142365e7e31",
+          "packet_type": "PUBLISH",
+          "version": "v5.0",
+          "source": "mutation",
+          "score": 0.4,
+          "history": [
+            0.4
+          ],
+          "unused_count": 3,
+          "hits": 1,
+          "tags": [
+            "P1_boundary"
+          ],
+          "fields": {
+            "topic": "z7/z-ok-/设备12/pdj3czl/",
+            "qos": 0,
+            "dup": false,
+            "retain": false,
+            "payload": {
+              "__bytes__": "omC1uL4Oi3Tigmhc5t5MjTXU6cls"
+            },
+            "properties": {
+              "UserProperty": [
+                [
+                  "910y4",
+                  "0pt7dt2c75s75i"
+                ],
+                [
+                  "d",
+                  "67gtxwdjeeelfkxr"
+                ]
+              ],
+              "ResponseTopic": "reply/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/dw6gi0hh/wc3e8qo/0wsqx7zyh-/v",
+              "SubscriptionIdentifier": 0
+            }
+          }
+        },
+        {
+          "seed_id": "e0335b7f3dff",
+          "packet_type": "PUBLISH",
+          "version": "v5.0",
+          "source": "mutation",
+          "score": 0.4,
+          "history": [
+            0.4
+          ],
+          "unused_count": 2,
+          "hits": 1,
+          "tags": [
+            "P4_transition"
+          ],
+          "fields": {
+            "topic": "99a/设备76/ej/zz1_tve/设备47/u",
+            "qos": 1,
+            "dup": false,
+            "retain": true,
+            "payload": {
+              "__bytes__": "3ib1XscJgVAsx87HlWDdnsenC4fuciiovd1qq5EV8jG+bnyj3VwswPCw/hFEnkef0K0boEB/ssw3/Uh7Ll115wBaQcjeelycXA8pyuAxPvdQ7Q=="
+            },
+            "packet_id": 47958,
+            "properties": {
+              "PayloadFormatIndicator": 0,
+              "ContentType": "7dxeoqwhixes84mdv0x0u7uz0ms51rxd",
+              "TopicAlias": 15
+            }
+          }
+        },
+        {
+          "seed_id": "4759abd8123b",
+          "packet_type": "PUBLISH",
+          "version": "v5.0",
+          "source": "mutation",
+          "score": 0.390625,
+          "history": [
+            0.390625
+          ],
+          "unused_count": 1,
+          "hits": 7,
+          "tags": [
+            "P4_transition"
+          ],
+          "fields": {
+            "topic": "q8u4/r_gws3l1h/qqdq7-t/1xumd",
+            "qos": 0,
+            "dup": false,
+            "retain": false,
+            "payload": {
+              "__bytes__": "omC1uL4Oi3Tigmhc5t5MjTXU6cls"
+            },
+            "properties": {
+              "UserProperty": [
+                [
+                  "910y4",
+                  "0pt7dt2c75s75i"
+                ],
+                [
+                  "d",
+                  "67gtxwdjeeelfkxr"
+                ]
+              ],
+              "ResponseTopic": "reply/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/dw6gi0hh/wc3e8qo/0wsqx7zyh-/v"
+            }
+          }
+        },
+        {
+          "seed_id": "1fa2d64e5d03",
+          "packet_type": "PUBLISH",
+          "version": "v5.0",
+          "source": "mutation",
+          "score": 0.319341,
+          "history": [
+            0.319341
+          ],
+          "unused_count": 2,
+          "hits": 3,
+          "tags": [
+            "P1_boundary"
+          ],
+          "fields": {
+            "topic": "gp7kxkwvs/qm4goj/29/rwf0co/z7/-ysw3w2",
+            "qos": 0,
+            "dup": false,
+            "retain": false,
+            "payload": {
+              "__bytes__": "omC1uL4Oi3Tigmhc5t5MjTXU6cls"
+            },
+            "properties": {
+              "UserProperty": [
+                [
+                  "910y4",
+                  "0pt7dt2c75s75i"
+                ],
+                [
+                  "d",
+                  "67gtxwdjeeelfkxr"
+                ]
+              ],
+              "ResponseTopic": "reply/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/dw6gi0hh/wc3e8qo/0wsqx7zyh-/v",
+              "TopicAlias": 0
+            }
+          }
+        },
+        {
+          "seed_id": "dbbca1c42acf",
+          "packet_type": "PUBLISH",
+          "version": "v5.0",
+          "source": "mutation",
+          "score": 0.301042,
+          "history": [
+            0.301042
+          ],
+          "unused_count": 1,
+          "hits": 1,
+          "tags": [
+            "P1_boundary"
+          ],
+          "fields": {
+            "topic": "p-ao/q/zg/4_0ht/bqth21_44/jbsj",
+            "qos": 0,
+            "dup": false,
+            "retain": false,
+            "payload": {
+              "__bytes__": "omC1uL4Oi3Tigmhc5t5MjTXU6cls"
+            },
+            "properties": {
+              "UserProperty": [
+                [
+                  "910y4",
+                  "0pt7dt2c75s75i"
+                ],
+                [
+                  "d",
+                  "67gtxwdjeeelfkxr"
+                ]
+              ],
+              "ResponseTopic": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            }
+          }
+        },
+        {
+          "seed_id": "e8662956de3e",
+          "packet_type": "PUBLISH",
+          "version": "v5.0",
+          "source": "mutation",
+          "score": 0.3,
+          "history": [
+            0.3
+          ],
+          "unused_count": 0,
+          "hits": 1,
+          "tags": [
+            "P1_boundary"
+          ],
+          "fields": {
+            "topic": "045caee1/-1ca2",
+            "qos": 0,
+            "dup": false,
+            "retain": false,
+            "payload": {
+              "__bytes__": "OR/FAD7sUC1aEaMoMOiG4ahAnxs="
+            },
+            "properties": {
+              "ResponseTopic": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "feedback": {
+    "packet_probs": {
+      "P1_boundary": 0.3806,
+      "P2_dependency": 0.4341,
+      "P3_properties": 0.1853
+    },
+    "sequence_probs": {
+      "P4_transition": 0.8308,
+      "P5_violation": 0.1692
+    },
+    "operator_efficiency": {
+      "P1_boundary": 0.2862,
+      "P2_dependency": 0.3467,
+      "P3_properties": 0.1,
+      "P4_transition": 0.2512,
+      "P5_violation": 0.0
+    },
+    "operator_uses": {
+      "P1_boundary": 8,
+      "P2_dependency": 5,
+      "P3_properties": 2,
+      "P4_transition": 11,
+      "P5_violation": 4
+    },
+    "state_boosts": {
+      "SUBSCRIBED": 0.3076
+    },
+    "avg_score": 0.23289,
+    "max_score": 0.458333,
+    "scores": [
+      0.266667,
+      0.0,
+      0.0875,
+      0.2,
+      0.334375,
+      0.321493,
+      0.3,
+      0.300521,
+      0.0,
+      0.0,
+      0.0,
+      0.390625,
+      0.0,
+      0.333333,
+      0.301042,
+      0.296875,
+      0.407333,
+      0.0,
+      0.3,
+      0.319341,
+      0.0,
+      0.333854,
+      0.301042,
+      0.0,
+      0.458333,
+      0.333333,
+      0.4,
+      0.4,
+      0.301042,
+      0.3
+    ]
+  },
+  "markov": {
+    "states": [
+      "DISCONNECTED",
+      "CONNECTED",
+      "SUBSCRIBED",
+      "PUBLISHING",
+      "QOS1_WAIT",
+      "QOS2_WAIT_REC",
+      "QOS2_WAIT_COMP",
+      "CLOSING"
+    ],
+    "transitions": {
+      "DISCONNECTED": {
+        "CONNECTED|CONNECT": 0.95,
+        "PUBLISHING|PUBLISH": 0.05
+      },
+      "CONNECTED": {
+        "SUBSCRIBED|SUBSCRIBE": 0.3,
+        "PUBLISHING|PUBLISH": 0.35,
+        "CONNECTED|PINGREQ": 0.1,
+        "CLOSING|DISCONNECT": 0.1,
+        "CONNECTED|AUTH": 0.15
+      },
+      "SUBSCRIBED": {
+        "PUBLISHING|PUBLISH": 0.90333,
+        "SUBSCRIBED|SUBSCRIBE": 0.03526,
+        "CONNECTED|UNSUBSCRIBE": 0.01554,
+        "SUBSCRIBED|PINGREQ": 0.01888,
+        "CLOSING|DISCONNECT": 0.02698
+      },
+      "PUBLISHING": {
+        "CONNECTED|PUBACK": 0.2,
+        "QOS2_WAIT_REC|PUBREC": 0.25,
+        "CONNECTED|PUBCOMP": 0.1,
+        "CONNECTED|PINGREQ": 0.15,
+        "PUBLISHING|PUBLISH": 0.2,
+        "CLOSING|DISCONNECT": 0.1
+      },
+      "QOS1_WAIT": {
+        "CONNECTED|PUBACK": 0.7,
+        "CLOSING|DISCONNECT": 0.2,
+        "QOS1_WAIT|PINGREQ": 0.1
+      },
+      "QOS2_WAIT_REC": {
+        "QOS2_WAIT_COMP|PUBREL": 0.6,
+        "CLOSING|DISCONNECT": 0.2,
+        "QOS2_WAIT_REC|PINGREQ": 0.2
+      },
+      "QOS2_WAIT_COMP": {
+        "CONNECTED|PUBCOMP": 0.7,
+        "CLOSING|DISCONNECT": 0.2,
+        "QOS2_WAIT_COMP|PINGREQ": 0.1
+      },
+      "CLOSING": {
+        "CONNECTED|CONNECT": 0.8,
+        "DISCONNECTED|DISCONNECT": 0.2
+      }
+    },
+    "reinforcements": 20
+  },
+  "sync": {
+    "backend": "local",
+    "channel": "smf:topic_channel",
+    "redis_url": false,
+    "fallback_reason": null,
+    "subscribers": [
+      "publisher",
+      "subscriber"
+    ]
+  },
+  "response_signatures": 11,
+  "new_signatures": 11,
+  "delivery_rounds": 23,
+  "expected_delivery_rounds": 23,
+  "delivered_messages": 24,
+  "delivery_rate": 1.0,
+  "anomalies": [
+    {
+      "kind": "connection_closed",
+      "iteration": 2,
+      "seed_id": "8ac0a82f9c4d",
+      "operator": "P5_violation",
+      "score": 0.0,
+      "detail": "broker closed the publisher connection",
+      "plan": {
+        "scenario": "sequence",
+        "topic": {
+          "topic": "/ihw1ywed",
+          "topic_filter": "/ihw1ywed",
+          "timestamp": 1795704345.0099192,
+          "session_id": "smf_session",
+          "nonce": "24761174",
+          "depth": 1,
+          "wildcard": false
+        },
+        "subscriber_filters": [
+          "/ihw1ywed"
+        ],
+        "subscriber_packets": [],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBREL",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 13035,
+              "reason_code": 131,
+              "properties": {
+                "UserProperty": [
+                  [
+                    "x90",
+                    "7ff55x2"
+                  ]
+                ]
+              }
+            },
+            "raw_body": null
+          },
+          {
+            "packet_type": "PUBCOMP",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 5576,
+              "reason_code": 151,
+              "properties": {
+                "ReasonString": "ve6egl0l70g3ka1m23po"
+              }
+            },
+            "raw_body": null
+          },
+          {
+            "packet_type": "PUBREC",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 47023,
+              "reason_code": 153,
+              "properties": {
+                "UserProperty": [
+                  [
+                    "ix96rhs6",
+                    "b"
+                  ]
+                ]
+              }
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "ce8f220bee62",
+        "subscriber_seed_id": null,
+        "operator": "P5_violation",
+        "expected_delivery": false
+      }
+    },
+    {
+      "kind": "resource",
+      "iteration": 5,
+      "seed_id": "b4cb60dfe931",
+      "operator": "P1_boundary",
+      "score": 0.334375,
+      "detail": "mem +1572864B, fd +0, cpu 0.00%; promoted",
+      "plan": {
+        "scenario": "publish",
+        "topic": {
+          "topic": "$SYS/",
+          "topic_filter": "$SYS/+",
+          "timestamp": 1795704347.7558422,
+          "session_id": "smf_session",
+          "nonce": "e86a5aef",
+          "depth": 2,
+          "wildcard": true
+        },
+        "subscriber_filters": [
+          "$SYS/+"
+        ],
+        "subscriber_packets": [],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBLISH",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "topic": "$SYS/",
+              "qos": 1,
+              "dup": false,
+              "retain": true,
+              "payload": {
+                "__bytes__": "z+QEND2SYsz0Qi5gUaGRtpgAWLQBbZ7UBHkNodMEHkNkOkt+tBbsvf3m4rj3iiYY3FCcslrNa3BupAujv+MZ/9UeXQ=="
+              },
+              "packet_id": 65535,
+              "properties": {}
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "fbbafc83a10a",
+        "subscriber_seed_id": null,
+        "operator": "P1_boundary",
+        "expected_delivery": true
+      }
+    },
+    {
+      "kind": "transport",
+      "iteration": 9,
+      "seed_id": "1b983da6f195",
+      "operator": "P5_violation",
+      "score": 0.0,
+      "detail": "publisher send: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。",
+      "plan": {
+        "scenario": "sequence",
+        "topic": {
+          "topic": "kfb/1l9f1/设备62/d/oo/dz4i",
+          "topic_filter": "kfb/1l9f1/+/d/oo/dz4i",
+          "timestamp": 1795704352.344064,
+          "session_id": "smf_session",
+          "nonce": "62e050bd",
+          "depth": 6,
+          "wildcard": true
+        },
+        "subscriber_filters": [
+          "kfb/1l9f1/+/d/oo/dz4i"
+        ],
+        "subscriber_packets": [],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBCOMP",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 79,
+              "reason_code": 131,
+              "properties": {}
+            },
+            "raw_body": null
+          },
+          {
+            "packet_type": "PUBREL",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 30880,
+              "reason_code": 135,
+              "properties": {}
+            },
+            "raw_body": null
+          },
+          {
+            "packet_type": "PUBREC",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 46482,
+              "reason_code": 0,
+              "properties": {
+                "ReasonString": "bk2sbua7ybnx0cf7ubt998x7sbtj"
+              }
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "6862c66e8f30",
+        "subscriber_seed_id": null,
+        "operator": "P5_violation",
+        "expected_delivery": false
+      }
+    },
+    {
+      "kind": "connection_closed",
+      "iteration": 11,
+      "seed_id": "67afcc566449",
+      "operator": "P5_violation",
+      "score": 0.0,
+      "detail": "broker closed the publisher connection",
+      "plan": {
+        "scenario": "sequence",
+        "topic": {
+          "topic": "z_ln/设备35/15/",
+          "topic_filter": "$share/gffo/z_ln/设备35/15/",
+          "timestamp": 1795704353.1395345,
+          "session_id": "smf_session",
+          "nonce": "6c5418b1",
+          "depth": 4,
+          "wildcard": true
+        },
+        "subscriber_filters": [
+          "$share/gffo/z_ln/设备35/15/"
+        ],
+        "subscriber_packets": [],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBREC",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 1825,
+              "reason_code": 145,
+              "properties": {}
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "b4cb60dfe931",
+        "subscriber_seed_id": null,
+        "operator": "P5_violation",
+        "expected_delivery": false
+      }
+    },
+    {
+      "kind": "resource",
+      "iteration": 12,
+      "seed_id": "4759abd8123b",
+      "operator": "P4_transition",
+      "score": 0.390625,
+      "detail": "mem +811008B, fd +7, cpu 0.00%; promoted",
+      "plan": {
+        "scenario": "sequence",
+        "topic": {
+          "topic": "q8u4/r_gws3l1h/qqdq7-t/1xumd",
+          "topic_filter": "q8u4/r_gws3l1h/+/1xumd",
+          "timestamp": 1795704353.575262,
+          "session_id": "smf_session",
+          "nonce": "8de2358c",
+          "depth": 4,
+          "wildcard": true
+        },
+        "subscriber_filters": [
+          "q8u4/r_gws3l1h/+/1xumd"
+        ],
+        "subscriber_packets": [],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBLISH",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "topic": "q8u4/r_gws3l1h/qqdq7-t/1xumd",
+              "qos": 0,
+              "dup": false,
+              "retain": false,
+              "payload": {
+                "__bytes__": "omC1uL4Oi3Tigmhc5t5MjTXU6cls"
+              },
+              "properties": {
+                "UserProperty": [
+                  [
+                    "910y4",
+                    "0pt7dt2c75s75i"
+                  ],
+                  [
+                    "d",
+                    "67gtxwdjeeelfkxr"
+                  ]
+                ],
+                "ResponseTopic": "reply/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/dw6gi0hh/wc3e8qo/0wsqx7zyh-/v"
+              }
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "ce8f220bee62",
+        "subscriber_seed_id": null,
+        "operator": "P4_transition",
+        "expected_delivery": true
+      }
+    },
+    {
+      "kind": "resource",
+      "iteration": 17,
+      "seed_id": "932ce77cdc4a",
+      "operator": "P2_dependency",
+      "score": 0.407333,
+      "detail": "mem +811008B, fd +7, cpu 0.00%; promoted",
+      "plan": {
+        "scenario": "subscribe",
+        "topic": {
+          "topic": "kp25tlo4sj//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/rjelk",
+          "topic_filter": "kp25tlo4sj//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/rjelk",
+          "timestamp": 1795704358.8694575,
+          "session_id": "smf_session",
+          "nonce": "bde38f80",
+          "depth": 4,
+          "wildcard": false
+        },
+        "subscriber_filters": [],
+        "subscriber_packets": [
+          {
+            "packet_type": "SUBSCRIBE",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 64094,
+              "subscriptions": [
+                {
+                  "filter": "kp25tlo4sj//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/rjelk",
+                  "qos": 0,
+                  "no_local": false,
+                  "retain_as_published": false,
+                  "retain_handling": 0
+                },
+                {
+                  "filter": "+/le6w5",
+                  "qos": 2,
+                  "no_local": false,
+                  "retain_as_published": true,
+                  "retain_handling": 0
+                },
+                {
+                  "filter": "设备74/room1/temp/mm_ctt/#",
+                  "qos": 1,
+                  "no_local": false,
+                  "retain_as_published": false,
+                  "retain_handling": 1
+                }
+              ],
+              "properties": {
+                "UserProperty": [
+                  [
+                    "jgqjw",
+                    "oxl7ilxhjn1"
+                  ]
+                ]
+              }
+            },
+            "raw_body": null
+          }
+        ],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBLISH",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "topic": "kp25tlo4sj//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/rjelk",
+              "qos": 1,
+              "dup": false,
+              "retain": false,
+              "payload": {
+                "__bytes__": "NSeAe4c7gu4yPuFYp1b3r3g="
+              },
+              "properties": {},
+              "packet_id": 40420
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "8c50f87fe9cf",
+        "subscriber_seed_id": null,
+        "operator": "P2_dependency",
+        "expected_delivery": true
+      }
+    },
+    {
+      "kind": "transport",
+      "iteration": 24,
+      "seed_id": "0f49c1d710b9",
+      "operator": "P5_violation",
+      "score": 0.0,
+      "detail": "publisher send: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。",
+      "plan": {
+        "scenario": "sequence",
+        "topic": {
+          "topic": "1xygo-nz6g///6_ou/ajr3-zg3fk",
+          "topic_filter": "1xygo-nz6g///6_ou/ajr3-zg3fk",
+          "timestamp": 1795704365.5179884,
+          "session_id": "smf_session",
+          "nonce": "86fcf3d7",
+          "depth": 5,
+          "wildcard": false
+        },
+        "subscriber_filters": [
+          "1xygo-nz6g///6_ou/ajr3-zg3fk"
+        ],
+        "subscriber_packets": [],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBCOMP",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 8542,
+              "reason_code": 151,
+              "properties": {
+                "UserProperty": [
+                  [
+                    "zp8",
+                    ""
+                  ],
+                  [
+                    "u0xwhm1",
+                    "7"
+                  ]
+                ]
+              }
+            },
+            "raw_body": null
+          },
+          {
+            "packet_type": "PUBREL",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 56350,
+              "reason_code": 0,
+              "properties": {
+                "UserProperty": [
+                  [
+                    "u1",
+                    "d"
+                  ]
+                ]
+              }
+            },
+            "raw_body": null
+          },
+          {
+            "packet_type": "PUBREC",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "packet_id": 6018,
+              "reason_code": 0,
+              "properties": {
+                "ReasonString": "rtw0ahz5kodislpkw00rw"
+              }
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "1fa2d64e5d03",
+        "subscriber_seed_id": null,
+        "operator": "P5_violation",
+        "expected_delivery": false
+      }
+    },
+    {
+      "kind": "resource",
+      "iteration": 25,
+      "seed_id": "027aa631b298",
+      "operator": "P2_dependency",
+      "score": 0.458333,
+      "detail": "mem +819200B, fd +7, cpu 0.00%; promoted",
+      "plan": {
+        "scenario": "subscribe",
+        "topic": {
+          "topic": "/o2r4p/b31/v8m/d2dwts9885/_ncf47",
+          "topic_filter": "/o2r4p/b31/+/d2dwts9885/_ncf47",
+          "timestamp": 1795704365.8923357,
+          "session_id": "smf_session",
+          "nonce": "d820a82d",
+          "depth": 5,
+          "wildcard": true
+        },
+        "subscriber_filters": [],
+        "subscriber_packets": [
+          {
+            "packet_type": "PUBLISH",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "topic": "/o2r4p/b31/v8m/d2dwts9885/_ncf47",
+              "qos": 0,
+              "dup": false,
+              "retain": false,
+              "payload": {
+                "__bytes__": "omC1uL4Oi3Tigmhc5t5MjTXU6cls"
+              },
+              "properties": {
+                "UserProperty": [
+                  [
+                    "910y4",
+                    "0pt7dt2c75s75i"
+                  ],
+                  [
+                    "d",
+                    "67gtxwdjeeelfkxr"
+                  ]
+                ],
+                "ResponseTopic": "reply/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/dw6gi0hh/wc3e8qo/0wsqx7zyh-/v"
+              }
+            },
+            "raw_body": null
+          }
+        ],
+        "publisher_packets": [
+          {
+            "packet_type": "PUBLISH",
+            "version": "v5.0",
+            "flags": null,
+            "fields": {
+              "topic": "/o2r4p/b31/v8m/d2dwts9885/_ncf47",
+              "qos": 1,
+              "dup": false,
+              "retain": false,
+              "payload": {
+                "__bytes__": ""
+              },
+              "packet_id": 27353,
+              "properties": {}
+            },
+            "raw_body": null
+          }
+        ],
+        "connect_subscriber": true,
+        "connect_publisher": true,
+        "primary_seed_id": "7d3184b26f67",
+        "subscriber_seed_id": null,
+        "operator": "P2_dependency",
+        "expected_delivery": true
+      }
+    }
+  ],
+  "top_scores": [
+    {
+      "iteration": 25,
+      "score": 0.458333,
+      "scenario": "subscribe",
+      "operator": "P2_dependency",
+      "seed_id": "027aa631b298",
+      "delta": {
+        "mem_bytes": 819200,
+        "fd": 7,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.78125,
+        "fd_norm": 0.875,
+        "cpu_norm": 0.0,
+        "score": 0.575,
+        "alive": true,
+        "elapsed_s": 0.421
+      },
+      "delivered": 1,
+      "signature": "d6b1a2a9a7bc",
+      "confirmed": true,
+      "hex": "308d0300202f6f327234702f6233312f76386d2f643264777473393838352f5f6e63663437d4022600053931307934000e3070743764743263373573373569260001640010363767747877646a6565656c666b78720801237265706c792f414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141"
+    },
+    {
+      "iteration": 17,
+      "score": 0.407333,
+      "scenario": "subscribe",
+      "operator": "P2_dependency",
+      "seed_id": "932ce77cdc4a",
+      "delta": {
+        "mem_bytes": 811008,
+        "fd": 7,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.773438,
+        "fd_norm": 0.875,
+        "cpu_norm": 0.0,
+        "score": 0.571875,
+        "alive": true,
+        "elapsed_s": 0.4824
+      },
+      "delivered": 1,
+      "signature": "7b7d36a62405",
+      "confirmed": true,
+      "hex": "829601fa5e152600056a67716a77000b6f786c37696c78686a6e3100526b703235746c6f34736a2f2f414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141412f726a656c6b0000072b2f6c653677350a001ce8aebee5a48737342f726f6f6d312f74656d702f6d6d5f6374742f2311"
+    },
+    {
+      "iteration": 27,
+      "score": 0.4,
+      "scenario": "subscribe",
+      "operator": "P1_boundary",
+      "seed_id": "b142365e7e31",
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.4207
+      },
+      "delivered": 1,
+      "signature": "d6b1a2a9a7bc",
+      "confirmed": true,
+      "hex": "308903001a7a372f7a2d6f6b2d2fe8aebee5a48731322f70646a33637a6c2fd6022600053931307934000e3070743764743263373573373569260001640010363767747877646a6565656c666b78720801237265706c792f414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141"
+    },
+    {
+      "iteration": 28,
+      "score": 0.4,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "e0335b7f3dff",
+      "delta": {
+        "mem_bytes": 1576960,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3857
+      },
+      "delivered": 2,
+      "signature": "fd4b3a7e5b04",
+      "confirmed": true,
+      "hex": "33a10100223939612fe8aebee5a48737362f656a2f7a7a315f7476652fe8aebee5a48734372f75bb56280100030020376478656f7177686978657338346d64763078307537757a306d73353172786423000fde26f55ec70981502cc7cec79560dd9ec7a70b87ee7228a8bddd6aab9115f231be6e7ca3dd5c2cc0f0b0fe11449e479fd0ad1ba0407fb2cc37fd487b2e5d75e7005a41c8de7a5c9c5c0f29cae0313ef750ed"
+    },
+    {
+      "iteration": 12,
+      "score": 0.390625,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "4759abd8123b",
+      "delta": {
+        "mem_bytes": 811008,
+        "fd": 7,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.773438,
+        "fd_norm": 0.875,
+        "cpu_norm": 0.0,
+        "score": 0.571875,
+        "alive": true,
+        "elapsed_s": 0.3914
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "308903001c713875342f725f677773336c31682f71716471372d742f3178756d64d4022600053931307934000e3070743764743263373573373569260001640010363767747877646a6565656c666b78720801237265706c792f41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141"
+    },
+    {
+      "iteration": 5,
+      "score": 0.334375,
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "b4cb60dfe931",
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3743
+      },
+      "delivered": 1,
+      "signature": "7b7d36a62405",
+      "confirmed": true,
+      "hex": "334d0005245359532fffff00cfe404343d9262ccf4422e6051a191b6980058b4016d9ed404790da1d3041e43643a4b7eb416ecbdfde6e2b8f78a2618dc509cb25acd6b706ea40ba3bfe319ffd51e5d"
+    },
+    {
+      "iteration": 22,
+      "score": 0.333854,
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "03de9a594be1",
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3718
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "307d000879686f307736642f14010023000b030007677a6a766d6d690bffffff7f96430a0d99b5340f6eeca673be0766bddf502bf03d49e0cecd9b4daee8ab6979b896150fcd6b6ed7d407d340a174851702cb86851f37b5b3488c85e5f021c342d19fd0468167404ad9a634fc82a924ebe4c5d4d156b523be69e562485966"
+    },
+    {
+      "iteration": 14,
+      "score": 0.333333,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "fa0124f7753b",
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.39
+      },
+      "delivered": 1,
+      "signature": "843ec51059e7",
+      "confirmed": true,
+      "hex": "c000"
+    },
+    {
+      "iteration": 26,
+      "score": 0.333333,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "a63743df47a9",
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3718
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "400459ac1000"
+    },
+    {
+      "iteration": 6,
+      "score": 0.321493,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "bb6a43fb73ab",
+      "delta": {
+        "mem_bytes": 790528,
+        "fd": 0,
+        "cpu_ratio": 0.039862,
+        "mem_norm": 0.753906,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.199309,
+        "score": 0.361355,
+        "alive": true,
+        "elapsed_s": 0.392
+      },
+      "delivered": 1,
+      "signature": "b2f7d43db22c",
+      "confirmed": true,
+      "hex": "824e47f1132600016b00026d6626000665766e3531390000002167322f414141414141414141414141414141412f2b2f797137373236352f372f2b05000c6e2f726f6f6d312f73763970100002717501"
+    },
+    {
+      "iteration": 20,
+      "score": 0.319341,
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "1fa2d64e5d03",
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.389
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "30950300256770376b786b7776732f716d34676f6a2f32392f72776630636f2f7a372f2d797377337732d7022600053931307934000e3070743764743263373573373569260001640010363767747877646a6565656c666b78720801237265706c792f41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141"
+    },
+    {
+      "iteration": 15,
+      "score": 0.301042,
+      "scenario": "subscribe",
+      "operator": "P1_boundary",
+      "seed_id": "c3d9b4a9ae6e",
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.4039
+      },
+      "delivered": 1,
+      "signature": "7b7d36a62405",
+      "confirmed": true,
+      "hex": "824100001b0b5826000764333666736168000d3973306f33306d786d6e396f68000a36672f61655f6c6c3535000013716f3830652f6f71696a2f6438617037322f2304"
+    },
+    {
+      "iteration": 23,
+      "score": 0.301042,
+      "scenario": "publish",
+      "operator": "P2_dependency",
+      "seed_id": "7d3184b26f67",
+      "delta": {
+        "mem_bytes": 782336,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.746094,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.298438,
+        "alive": true,
+        "elapsed_s": 0.3741
+      },
+      "delivered": 1,
+      "signature": "7b7d36a62405",
+      "confirmed": true,
+      "hex": "3afa02000b5f736c62362f3164326c68c0a7d4022600053931307934000e3070743764743263373573373569260001640010363767747877646a6565656c666b78720801237265706c792f41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141"
+    },
+    {
+      "iteration": 29,
+      "score": 0.301042,
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "dbbca1c42acf",
+      "delta": {
+        "mem_bytes": 790528,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.753906,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.301563,
+        "alive": true,
+        "elapsed_s": 0.3731
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "30e804001e702d616f2f712f7a672f345f3068742f6271746832315f34342f6a62736ab1042600053931307934000e3070743764743263373573373569260001640010363767747877646a6565656c666b78720802004141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141"
+    },
+    {
+      "iteration": 8,
+      "score": 0.300521,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "aa5e630816b3",
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.3742
+      },
+      "delivered": 1,
+      "signature": "7b7d36a62405",
+      "confirmed": true,
+      "hex": "328e01004f723033317177772f414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141412f722f66796c2d00ff0702000007c90b172330d7d31822af8aaa86a779d30b1b7bc1abe7cfb6de91ba0606acf8175639adafcfb43cbb696cf9fad08cf2b2d1d2ef22078d"
+    },
+    {
+      "iteration": 7,
+      "score": 0.3,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "8fc64d8738ee",
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.3891
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "f00d190b150008736d662d61757468"
+    },
+    {
+      "iteration": 19,
+      "score": 0.3,
+      "scenario": "publish",
+      "operator": "P2_dependency",
+      "seed_id": "60b485f528df",
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.3736
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "3171002b6575757834792d2d782f322d2f316d2d2f2d6e2d6e76312d646c2f78382d71757077332f7438712d77687100cfe404343d9262ccf4422e6051a191b6980058b4016d9ed404790da1d3041e43643a4b7eb416ecbdfde6e2b8f78a2618dc509cb25acd6b706ea40ba3bfe319ffd51e5d"
+    },
+    {
+      "iteration": 30,
+      "score": 0.3,
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "e8662956de3e",
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.4187
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "30a904000e30343563616565312f2d31636132830408020041414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141"
+    },
+    {
+      "iteration": 16,
+      "score": 0.296875,
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "7cd8b07718b3",
+      "delta": {
+        "mem_bytes": 761856,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.726562,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.290625,
+        "alive": true,
+        "elapsed_s": 0.4365
+      },
+      "delivered": 1,
+      "signature": "18bb541d631f",
+      "confirmed": true,
+      "hex": "e01e801c1f001934303868657074366b346f736f6c706c667a66306279376c71"
+    },
+    {
+      "iteration": 1,
+      "score": 0.266667,
+      "scenario": "publish",
+      "operator": "P2_dependency",
+      "seed_id": "a855b24262bb",
+      "delta": {
+        "mem_bytes": 1576960,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3835
+      },
+      "delivered": 1,
+      "signature": "d8be1ab9857c",
+      "confirmed": false,
+      "hex": "3c95010023e8aebee5a48738382f6f666b682f386b732f716770357a776a732f663766326d6531642e710f010023000b030007677a6a766d6d6996430a0d99b5340f6eeca673be0766bddf502bf03d49e0cecd9b4daee8ab6979b896150fcd6b6ed7d407d340a174851702cb86851f37b5b3488c85e5f021c342d19fd0468167404ad9a634fc82a924ebe4c5d4d156b523be69e562485966"
+    }
+  ],
+  "records": [
+    {
+      "iteration": 1,
+      "timestamp": 1795704345.0099192,
+      "topic": {
+        "topic": "设备88/ofkh/8ks/qgp5zwjs/f7f2me1d",
+        "topic_filter": "设备88/ofkh/8ks/+/f7f2me1d",
+        "timestamp": 1795704343.8325484,
+        "session_id": "smf_session",
+        "nonce": "448d417a",
+        "depth": 5,
+        "wildcard": true
+      },
+      "scenario": "publish",
+      "operator": "P2_dependency",
+      "seed_id": "a855b24262bb",
+      "base_seed_id": "963459ba8d8b",
+      "score": 0.266667,
+      "delta": {
+        "mem_bytes": 1576960,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3835
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PUBREC",
+          "packet_id": 11889,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "PUBCOMP",
+          "packet_id": 11889,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 1,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1774,
+      "promoted": false,
+      "new_signature": true
+    },
+    {
+      "iteration": 2,
+      "timestamp": 1795704345.4025185,
+      "topic": {
+        "topic": "/ihw1ywed",
+        "topic_filter": "/ihw1ywed",
+        "timestamp": 1795704345.0099192,
+        "session_id": "smf_session",
+        "nonce": "24761174",
+        "depth": 1,
+        "wildcard": false
+      },
+      "scenario": "sequence",
+      "operator": "P5_violation",
+      "seed_id": "8ac0a82f9c4d",
+      "base_seed_id": "ce8f220bee62",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.3916
+      },
+      "sent": 3,
+      "responses": [
+        {
+          "packet_type": "PUBCOMP",
+          "packet_id": 13035,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 4,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 0,
+      "expected_delivery": false,
+      "errors": [],
+      "elapsed_s": 0.3916,
+      "promoted": false,
+      "new_signature": true
+    },
+    {
+      "iteration": 3,
+      "timestamp": 1795704346.6308136,
+      "topic": {
+        "topic": "pn0gvu/1/7p2e17m-4",
+        "topic_filter": "pn0gvu/1/7p2e17m-4",
+        "timestamp": 1795704345.4025185,
+        "session_id": "smf_session",
+        "nonce": "011d9c0c",
+        "depth": 3,
+        "wildcard": false
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "80b2e1df8f55",
+      "base_seed_id": "0550aaed0c05",
+      "score": 0.0875,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 7,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.875,
+        "cpu_norm": 0.0,
+        "score": 0.2625,
+        "alive": true,
+        "elapsed_s": 0.4056
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "UNSUBACK",
+          "packet_id": 17528,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 5,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 0,
+      "expected_delivery": false,
+      "errors": [],
+      "elapsed_s": 1.2283,
+      "promoted": false,
+      "new_signature": true
+    },
+    {
+      "iteration": 4,
+      "timestamp": 1795704347.7558422,
+      "topic": {
+        "topic": "rnre5h6k-w/room/udg/nh93znsi7/_-c8fjg",
+        "topic_filter": "rnre5h6k-w/room/udg/nh93znsi7/_-c8fjg",
+        "timestamp": 1795704346.6308136,
+        "session_id": "smf_session",
+        "nonce": "e576e491",
+        "depth": 5,
+        "wildcard": false
+      },
+      "scenario": "publish",
+      "operator": "P3_properties",
+      "seed_id": "4300afe1ce3a",
+      "base_seed_id": "3a3f852fbc11",
+      "score": 0.2,
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.3723
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PUBREC",
+          "packet_id": 51992,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "PUBCOMP",
+          "packet_id": 51992,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 8,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.125,
+      "promoted": false,
+      "new_signature": false
+    },
+    {
+      "iteration": 5,
+      "timestamp": 1795704348.877926,
+      "topic": {
+        "topic": "$SYS/",
+        "topic_filter": "$SYS/+",
+        "timestamp": 1795704347.7558422,
+        "session_id": "smf_session",
+        "nonce": "e86a5aef",
+        "depth": 2,
+        "wildcard": true
+      },
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "b4cb60dfe931",
+      "base_seed_id": "fbbafc83a10a",
+      "score": 0.334375,
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3743
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 65535,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 11,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1221,
+      "promoted": true,
+      "new_signature": true
+    },
+    {
+      "iteration": 6,
+      "timestamp": 1795704350.053349,
+      "topic": {
+        "topic": "g2/AAAAAAAAAAAAAAAA/riw_/yq77265/7/g",
+        "topic_filter": "g2/AAAAAAAAAAAAAAAA/+/yq77265/7/+",
+        "timestamp": 1795704348.877926,
+        "session_id": "smf_session",
+        "nonce": "86adddd1",
+        "depth": 6,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "bb6a43fb73ab",
+      "base_seed_id": "b4cb60dfe931",
+      "score": 0.321493,
+      "delta": {
+        "mem_bytes": 790528,
+        "fd": 0,
+        "cpu_ratio": 0.039862,
+        "mem_norm": 0.753906,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.199309,
+        "score": 0.361355,
+        "alive": true,
+        "elapsed_s": 0.392
+      },
+      "sent": 3,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 49743,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "PINGRESP",
+          "packet_id": null,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 18417,
+          "reason_codes": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 14,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1744,
+      "promoted": true,
+      "new_signature": true
+    },
+    {
+      "iteration": 7,
+      "timestamp": 1795704351.2236266,
+      "topic": {
+        "topic": "xrz/k-ml",
+        "topic_filter": "#",
+        "timestamp": 1795704350.053349,
+        "session_id": "smf_session",
+        "nonce": "330011e5",
+        "depth": 2,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "8fc64d8738ee",
+      "base_seed_id": "b4cb60dfe931",
+      "score": 0.3,
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.3891
+      },
+      "sent": 3,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 17,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1693,
+      "promoted": true,
+      "new_signature": true
+    },
+    {
+      "iteration": 8,
+      "timestamp": 1795704352.344064,
+      "topic": {
+        "topic": "r031qww/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/r/fyl-",
+        "topic_filter": "+/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/r/fyl-",
+        "timestamp": 1795704351.2236266,
+        "session_id": "smf_session",
+        "nonce": "11f991c2",
+        "depth": 4,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "aa5e630816b3",
+      "base_seed_id": "b4cb60dfe931",
+      "score": 0.300521,
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.3742
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 255,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 20,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1194,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 9,
+      "timestamp": 1795704352.717531,
+      "topic": {
+        "topic": "kfb/1l9f1/设备62/d/oo/dz4i",
+        "topic_filter": "kfb/1l9f1/+/d/oo/dz4i",
+        "timestamp": 1795704352.344064,
+        "session_id": "smf_session",
+        "nonce": "62e050bd",
+        "depth": 6,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P5_violation",
+      "seed_id": "1b983da6f195",
+      "base_seed_id": "6862c66e8f30",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.3725
+      },
+      "sent": 3,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 23,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 0,
+      "expected_delivery": false,
+      "errors": [
+        "publisher send: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。"
+      ],
+      "elapsed_s": 0.3725,
+      "promoted": false,
+      "new_signature": true
+    },
+    {
+      "iteration": 10,
+      "timestamp": 1795704353.1395345,
+      "topic": {
+        "topic": "n-l57bc8x8/zg4w/-b4ord",
+        "topic_filter": "n-l57bc8x8/+/-b4ord",
+        "timestamp": 1795704352.717531,
+        "session_id": "smf_session",
+        "nonce": "0e7f038c",
+        "depth": 3,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "fda84944cb00",
+      "base_seed_id": "963459ba8d8b",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.422
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 24,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 0,
+      "expected_delivery": false,
+      "errors": [],
+      "elapsed_s": 0.422,
+      "promoted": false,
+      "new_signature": false
+    },
+    {
+      "iteration": 11,
+      "timestamp": 1795704353.575262,
+      "topic": {
+        "topic": "z_ln/设备35/15/",
+        "topic_filter": "$share/gffo/z_ln/设备35/15/",
+        "timestamp": 1795704353.1395345,
+        "session_id": "smf_session",
+        "nonce": "6c5418b1",
+        "depth": 4,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P5_violation",
+      "seed_id": "67afcc566449",
+      "base_seed_id": "b4cb60dfe931",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.4357
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PUBREL",
+          "packet_id": 1825,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 25,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 0,
+      "expected_delivery": false,
+      "errors": [],
+      "elapsed_s": 0.4357,
+      "promoted": false,
+      "new_signature": true
+    },
+    {
+      "iteration": 12,
+      "timestamp": 1795704354.762791,
+      "topic": {
+        "topic": "q8u4/r_gws3l1h/qqdq7-t/1xumd",
+        "topic_filter": "q8u4/r_gws3l1h/+/1xumd",
+        "timestamp": 1795704353.575262,
+        "session_id": "smf_session",
+        "nonce": "8de2358c",
+        "depth": 4,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "4759abd8123b",
+      "base_seed_id": "ce8f220bee62",
+      "score": 0.390625,
+      "delta": {
+        "mem_bytes": 811008,
+        "fd": 7,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.773438,
+        "fd_norm": 0.875,
+        "cpu_norm": 0.0,
+        "score": 0.571875,
+        "alive": true,
+        "elapsed_s": 0.3914
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 26,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1865,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 13,
+      "timestamp": 1795704355.1511254,
+      "topic": {
+        "topic": "$SYS/cy587tx8u/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "topic_filter": "$SYS/cy587tx8u/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "timestamp": 1795704354.762791,
+        "session_id": "smf_session",
+        "nonce": "535cb1b9",
+        "depth": 3,
+        "wildcard": true
+      },
+      "scenario": "publish",
+      "operator": "P3_properties",
+      "seed_id": "29b32d977f97",
+      "base_seed_id": "0550aaed0c05",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.3883
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 8371,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 29,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 0.3883,
+      "promoted": false,
+      "new_signature": false
+    },
+    {
+      "iteration": 14,
+      "timestamp": 1795704356.3371696,
+      "topic": {
+        "topic": "5nuva-yc/9vkqe",
+        "topic_filter": "5nuva-yc/9vkqe",
+        "timestamp": 1795704355.1511254,
+        "session_id": "smf_session",
+        "nonce": "a583eb5c",
+        "depth": 2,
+        "wildcard": false
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "fa0124f7753b",
+      "base_seed_id": "4759abd8123b",
+      "score": 0.333333,
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.39
+      },
+      "sent": 2,
+      "responses": [
+        {
+          "packet_type": "PINGRESP",
+          "packet_id": null,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 30,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1855,
+      "promoted": true,
+      "new_signature": true
+    },
+    {
+      "iteration": 15,
+      "timestamp": 1795704357.6179585,
+      "topic": {
+        "topic": "6g/ae_ll55",
+        "topic_filter": "6g/ae_ll55",
+        "timestamp": 1795704356.3371696,
+        "session_id": "smf_session",
+        "nonce": "4f807d3d",
+        "depth": 2,
+        "wildcard": false
+      },
+      "scenario": "subscribe",
+      "operator": "P1_boundary",
+      "seed_id": "c3d9b4a9ae6e",
+      "base_seed_id": "07102f1cda92",
+      "score": 0.301042,
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.4039
+      },
+      "sent": 2,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 22308,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 0,
+          "reason_codes": [
+            0,
+            0
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.2798,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 16,
+      "timestamp": 1795704358.8694575,
+      "topic": {
+        "topic": "8w66thi/_57mie7n3/AAAAAAAAAAAAAAAA",
+        "topic_filter": "8w66thi/_57mie7n3/AAAAAAAAAAAAAAAA",
+        "timestamp": 1795704357.6179585,
+        "session_id": "smf_session",
+        "nonce": "8adcc867",
+        "depth": 3,
+        "wildcard": false
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "7cd8b07718b3",
+      "base_seed_id": "3a3f852fbc11",
+      "score": 0.296875,
+      "delta": {
+        "mem_bytes": 761856,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.726562,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.290625,
+        "alive": true,
+        "elapsed_s": 0.4365
+      },
+      "sent": 2,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 33,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.2505,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 17,
+      "timestamp": 1795704360.2257075,
+      "topic": {
+        "topic": "kp25tlo4sj//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/rjelk",
+        "topic_filter": "kp25tlo4sj//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/rjelk",
+        "timestamp": 1795704358.8694575,
+        "session_id": "smf_session",
+        "nonce": "bde38f80",
+        "depth": 4,
+        "wildcard": false
+      },
+      "scenario": "subscribe",
+      "operator": "P2_dependency",
+      "seed_id": "932ce77cdc4a",
+      "base_seed_id": "8c50f87fe9cf",
+      "score": 0.407333,
+      "delta": {
+        "mem_bytes": 811008,
+        "fd": 7,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.773438,
+        "fd_norm": 0.875,
+        "cpu_norm": 0.0,
+        "score": 0.571875,
+        "alive": true,
+        "elapsed_s": 0.4824
+      },
+      "sent": 2,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 40420,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 64094,
+          "reason_codes": [
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.3552,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 18,
+      "timestamp": 1795704360.6000023,
+      "topic": {
+        "topic": "ljl",
+        "topic_filter": "ljl",
+        "timestamp": 1795704360.2257075,
+        "session_id": "smf_session",
+        "nonce": "17852375",
+        "depth": 1,
+        "wildcard": false
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "62e8d993710d",
+      "base_seed_id": "4759abd8123b",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.3738
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PINGRESP",
+          "packet_id": null,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 36,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 0,
+      "expected_delivery": false,
+      "errors": [],
+      "elapsed_s": 0.3738,
+      "promoted": false,
+      "new_signature": false
+    },
+    {
+      "iteration": 19,
+      "timestamp": 1795704361.7174163,
+      "topic": {
+        "topic": "euux4y--x/2-/1m-/-n-nv1-dl/x8-qupw3/t8q-whq",
+        "topic_filter": "+/2-/1m-/-n-nv1-dl/x8-qupw3/t8q-whq",
+        "timestamp": 1795704360.6000023,
+        "session_id": "smf_session",
+        "nonce": "dc0cf787",
+        "depth": 6,
+        "wildcard": true
+      },
+      "scenario": "publish",
+      "operator": "P2_dependency",
+      "seed_id": "60b485f528df",
+      "base_seed_id": "fbbafc83a10a",
+      "score": 0.3,
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.3736
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 37,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1174,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 20,
+      "timestamp": 1795704362.899447,
+      "topic": {
+        "topic": "gp7kxkwvs/qm4goj/29/rwf0co/z7/-ysw3w2",
+        "topic_filter": "gp7kxkwvs/qm4goj/+/rwf0co/z7/-ysw3w2",
+        "timestamp": 1795704361.7174163,
+        "session_id": "smf_session",
+        "nonce": "4aa36c0b",
+        "depth": 6,
+        "wildcard": true
+      },
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "1fa2d64e5d03",
+      "base_seed_id": "4759abd8123b",
+      "score": 0.319341,
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.389
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 40,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.182,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 21,
+      "timestamp": 1795704363.2728539,
+      "topic": {
+        "topic": "t8l4gd-/6m7vukqz3/hy0elrnw/kynbns/0y2hsxg/01",
+        "topic_filter": "t8l4gd-/6m7vukqz3/hy0elrnw/kynbns/0y2hsxg/+",
+        "timestamp": 1795704362.899447,
+        "session_id": "smf_session",
+        "nonce": "b462e7dc",
+        "depth": 6,
+        "wildcard": true
+      },
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "11bbf54ad04e",
+      "base_seed_id": "6862c66e8f30",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.3734
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 43,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 0.3734,
+      "promoted": false,
+      "new_signature": false
+    },
+    {
+      "iteration": 22,
+      "timestamp": 1795704364.3919227,
+      "topic": {
+        "topic": "yho0w6d/",
+        "topic_filter": "yho0w6d/",
+        "timestamp": 1795704363.2728539,
+        "session_id": "smf_session",
+        "nonce": "8c7a6f89",
+        "depth": 2,
+        "wildcard": false
+      },
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "03de9a594be1",
+      "base_seed_id": "963459ba8d8b",
+      "score": 0.333854,
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3718
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 44,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1186,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 23,
+      "timestamp": 1795704365.5179884,
+      "topic": {
+        "topic": "_slb6/1d2lh",
+        "topic_filter": "_slb6/1d2lh",
+        "timestamp": 1795704364.3919227,
+        "session_id": "smf_session",
+        "nonce": "a3ef39c2",
+        "depth": 2,
+        "wildcard": false
+      },
+      "scenario": "publish",
+      "operator": "P2_dependency",
+      "seed_id": "7d3184b26f67",
+      "base_seed_id": "4759abd8123b",
+      "score": 0.301042,
+      "delta": {
+        "mem_bytes": 782336,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.746094,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.298438,
+        "alive": true,
+        "elapsed_s": 0.3741
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 49319,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 47,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1261,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 24,
+      "timestamp": 1795704365.8923357,
+      "topic": {
+        "topic": "1xygo-nz6g///6_ou/ajr3-zg3fk",
+        "topic_filter": "1xygo-nz6g///6_ou/ajr3-zg3fk",
+        "timestamp": 1795704365.5179884,
+        "session_id": "smf_session",
+        "nonce": "86fcf3d7",
+        "depth": 5,
+        "wildcard": false
+      },
+      "scenario": "sequence",
+      "operator": "P5_violation",
+      "seed_id": "0f49c1d710b9",
+      "base_seed_id": "1fa2d64e5d03",
+      "score": 0.0,
+      "delta": {
+        "mem_bytes": 0,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.0,
+        "alive": true,
+        "elapsed_s": 0.3733
+      },
+      "sent": 3,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 50,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 0,
+      "expected_delivery": false,
+      "errors": [
+        "publisher send: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。"
+      ],
+      "elapsed_s": 0.3733,
+      "promoted": false,
+      "new_signature": false
+    },
+    {
+      "iteration": 25,
+      "timestamp": 1795704367.1262546,
+      "topic": {
+        "topic": "/o2r4p/b31/v8m/d2dwts9885/_ncf47",
+        "topic_filter": "/o2r4p/b31/+/d2dwts9885/_ncf47",
+        "timestamp": 1795704365.8923357,
+        "session_id": "smf_session",
+        "nonce": "d820a82d",
+        "depth": 5,
+        "wildcard": true
+      },
+      "scenario": "subscribe",
+      "operator": "P2_dependency",
+      "seed_id": "027aa631b298",
+      "base_seed_id": "7d3184b26f67",
+      "score": 0.458333,
+      "delta": {
+        "mem_bytes": 819200,
+        "fd": 7,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.78125,
+        "fd_norm": 0.875,
+        "cpu_norm": 0.0,
+        "score": 0.575,
+        "alive": true,
+        "elapsed_s": 0.421
+      },
+      "sent": 2,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 27353,
+          "reason_code": 0
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.2329,
+      "promoted": true,
+      "new_signature": true
+    },
+    {
+      "iteration": 26,
+      "timestamp": 1795704368.3424318,
+      "topic": {
+        "topic": "gm/uo1ob3lu2/23igr-l/r/udoj",
+        "topic_filter": "gm/uo1ob3lu2/23igr-l/r/udoj",
+        "timestamp": 1795704367.1262546,
+        "session_id": "smf_session",
+        "nonce": "65b2c289",
+        "depth": 5,
+        "wildcard": false
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "a63743df47a9",
+      "base_seed_id": "7d3184b26f67",
+      "score": 0.333333,
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3718
+      },
+      "sent": 2,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 51,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.2151,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 27,
+      "timestamp": 1795704369.6033869,
+      "topic": {
+        "topic": "z7/z-ok-/设备12/pdj3czl/",
+        "topic_filter": "z7/z-ok-/设备12/+/",
+        "timestamp": 1795704368.3424318,
+        "session_id": "smf_session",
+        "nonce": "434705ec",
+        "depth": 5,
+        "wildcard": true
+      },
+      "scenario": "subscribe",
+      "operator": "P1_boundary",
+      "seed_id": "b142365e7e31",
+      "base_seed_id": "4759abd8123b",
+      "score": 0.4,
+      "delta": {
+        "mem_bytes": 1572864,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.4207
+      },
+      "sent": 2,
+      "responses": [
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 62182,
+          "reason_code": 0
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.261,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 28,
+      "timestamp": 1795704370.772153,
+      "topic": {
+        "topic": "99a/设备76/ej/zz1_tve/设备47/u",
+        "topic_filter": "99a/设备76/ej/zz1_tve/设备47/+",
+        "timestamp": 1795704369.6033869,
+        "session_id": "smf_session",
+        "nonce": "5f861a06",
+        "depth": 6,
+        "wildcard": true
+      },
+      "scenario": "sequence",
+      "operator": "P4_transition",
+      "seed_id": "e0335b7f3dff",
+      "base_seed_id": "1fa2d64e5d03",
+      "score": 0.4,
+      "delta": {
+        "mem_bytes": 1576960,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 1.0,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.4,
+        "alive": true,
+        "elapsed_s": 0.3857
+      },
+      "sent": 3,
+      "responses": [
+        {
+          "packet_type": "PINGRESP",
+          "packet_id": null,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "PUBACK",
+          "packet_id": 47958,
+          "reason_code": 0
+        },
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 54,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 2,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1678,
+      "promoted": true,
+      "new_signature": true
+    },
+    {
+      "iteration": 29,
+      "timestamp": 1795704371.8903878,
+      "topic": {
+        "topic": "p-ao/q/zg/4_0ht/bqth21_44/jbsj",
+        "topic_filter": "p-ao/q/+/4_0ht/+/jbsj",
+        "timestamp": 1795704370.772153,
+        "session_id": "smf_session",
+        "nonce": "588f6806",
+        "depth": 6,
+        "wildcard": true
+      },
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "dbbca1c42acf",
+      "base_seed_id": "4759abd8123b",
+      "score": 0.301042,
+      "delta": {
+        "mem_bytes": 790528,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.753906,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.301563,
+        "alive": true,
+        "elapsed_s": 0.3731
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 57,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.1182,
+      "promoted": true,
+      "new_signature": false
+    },
+    {
+      "iteration": 30,
+      "timestamp": 1795704373.0970013,
+      "topic": {
+        "topic": "045caee1/-1ca2",
+        "topic_filter": "045caee1/-1ca2",
+        "timestamp": 1795704371.8903878,
+        "session_id": "smf_session",
+        "nonce": "74b974dd",
+        "depth": 2,
+        "wildcard": false
+      },
+      "scenario": "publish",
+      "operator": "P1_boundary",
+      "seed_id": "e8662956de3e",
+      "base_seed_id": "ce8f220bee62",
+      "score": 0.3,
+      "delta": {
+        "mem_bytes": 786432,
+        "fd": 0,
+        "cpu_ratio": 0.0,
+        "mem_norm": 0.75,
+        "fd_norm": 0.0,
+        "cpu_norm": 0.0,
+        "score": 0.3,
+        "alive": true,
+        "elapsed_s": 0.4187
+      },
+      "sent": 1,
+      "responses": [
+        {
+          "packet_type": "SUBACK",
+          "packet_id": 60,
+          "reason_codes": [
+            1
+          ]
+        }
+      ],
+      "delivered": 1,
+      "expected_delivery": true,
+      "errors": [],
+      "elapsed_s": 1.2066,
+      "promoted": true,
+      "new_signature": false
+    }
+  ],
+  "generated_at": "2026-11-26T22:46:13",
+  "campaign": "demo"
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smf-mqtt-fuzzer"
+version = "1.0.0"
+description = "SMF: a protocol-aware MQTT broker fuzzing engine"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+smf = "smf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["smf*"]
+
+[tool.setuptools.package-data]
+smf = ["data/*.json"]

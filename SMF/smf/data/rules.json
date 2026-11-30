@@ -1,0 +1,1060 @@
+[
+  {
+    "id": 1,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "Password",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT.PasswordFlag == 1 <-> CONNECT.Password present",
+    "severity": "error",
+    "when": {
+      "field": "PasswordFlag",
+      "op": "==",
+      "value": 1
+    },
+    "expect": {
+      "field": "Password",
+      "state": "present"
+    },
+    "description": "密码字段存在性由 PasswordFlag 决定"
+  },
+  {
+    "id": 2,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "SubscriptionIdentifier",
+    "packet": "SUBSCRIBE",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "1 <= SubscriptionIdentifier <= 268435455",
+    "severity": "error",
+    "min": 1,
+    "max": 268435455,
+    "description": "订阅标识符取值约束"
+  },
+  {
+    "id": 3,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "PacketType|Flags",
+    "packet": null,
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PacketType(4 bits) | Flags(4 bits)",
+    "severity": "warning",
+    "description": "固定报头首字节的编码规范"
+  },
+  {
+    "id": 6,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "WillTopic",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT.WillFlag == 1 <-> CONNECT.WillTopic present",
+    "severity": "error",
+    "when": {
+      "field": "WillFlag",
+      "op": "==",
+      "value": 1
+    },
+    "expect": {
+      "field": "WillTopic",
+      "state": "present"
+    },
+    "description": "遗嘱主题存在性"
+  },
+  {
+    "id": 7,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "WillPayload",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT.WillFlag == 1 <-> CONNECT.WillPayload present",
+    "severity": "error",
+    "when": {
+      "field": "WillFlag",
+      "op": "==",
+      "value": 1
+    },
+    "expect": {
+      "field": "WillPayload",
+      "state": "present"
+    },
+    "description": "遗嘱消息存在性"
+  },
+  {
+    "id": 8,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "WillProperties",
+    "packet": "CONNECT",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "CONNECT.WillFlag == 1 <-> CONNECT.WillProperties present",
+    "severity": "error",
+    "when": {
+      "field": "WillFlag",
+      "op": "==",
+      "value": 1
+    },
+    "expect": {
+      "field": "WillProperties",
+      "state": "present"
+    },
+    "description": "v5.0 遗嘱属性存在性"
+  },
+  {
+    "id": 9,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "UserName",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT.UserNameFlag == 1 <-> CONNECT.UserName present",
+    "severity": "error",
+    "when": {
+      "field": "UserNameFlag",
+      "op": "==",
+      "value": 1
+    },
+    "expect": {
+      "field": "UserName",
+      "state": "present"
+    },
+    "description": "用户名字段存在性"
+  },
+  {
+    "id": 10,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "WillQoS",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "WillFlag == 1 -> 0 <= WillQoS <= 2",
+    "severity": "error",
+    "when": {
+      "field": "WillFlag",
+      "op": "==",
+      "value": 1
+    },
+    "min": 0,
+    "max": 2,
+    "description": "遗嘱 QoS 取值约束"
+  },
+  {
+    "id": 11,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "QoS",
+    "packet": "PUBLISH",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "0 <= PUBLISH.QoS <= 2",
+    "severity": "error",
+    "min": 0,
+    "max": 2,
+    "description": "PUBLISH QoS 仅可取 0/1/2"
+  },
+  {
+    "id": 12,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "KeepAlive",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "0 <= KeepAlive <= 65535",
+    "severity": "error",
+    "min": 0,
+    "max": 65535
+  },
+  {
+    "id": 13,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "TopicAlias",
+    "packet": "PUBLISH",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "1 <= TopicAlias <= 65535",
+    "severity": "error",
+    "min": 1,
+    "max": 65535
+  },
+  {
+    "id": 14,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "ReceiveMaximum",
+    "packet": "CONNECT",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "1 <= ReceiveMaximum <= 65535",
+    "severity": "error",
+    "min": 1,
+    "max": 65535
+  },
+  {
+    "id": 15,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "ConnectFlags",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "ConnectFlags = UserName|Password|WillRetain|WillQoS|WillFlag|CleanStart|Reserved",
+    "severity": "warning",
+    "description": "连接标志位编码规范"
+  },
+  {
+    "id": 16,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "ProtocolVersion",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "ProtocolVersion in {4, 5}",
+    "severity": "error",
+    "enum": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": 17,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "RemainingLength",
+    "packet": null,
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "RemainingLength = VBI(len(VariableHeader) + len(Payload))",
+    "severity": "warning",
+    "max": 268435455
+  },
+  {
+    "id": 18,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "ProtocolName",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "ProtocolName == 'MQTT'",
+    "severity": "error",
+    "enum": [
+      "MQTT"
+    ]
+  },
+  {
+    "id": 19,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "DUP",
+    "packet": "PUBLISH",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBLISH.QoS == 0 -> PUBLISH.DUP == 0",
+    "severity": "error",
+    "when": {
+      "field": "QoS",
+      "op": "==",
+      "value": 0
+    },
+    "enum": [
+      0
+    ]
+  },
+  {
+    "id": 20,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "TopicName",
+    "packet": "PUBLISH",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBLISH.TopicName must not contain '+' or '#'",
+    "severity": "error",
+    "pattern": "^[^+#]*$",
+    "min_len": 1,
+    "description": "发布主题不得包含通配符"
+  },
+  {
+    "id": 21,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "TopicName",
+    "packet": "PUBLISH",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "len(PUBLISH.TopicName) >= 1",
+    "severity": "error",
+    "min_len": 1
+  },
+  {
+    "id": 22,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "TopicFilter",
+    "packet": "SUBSCRIBE",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "each SUBSCRIBE.TopicFilter non-empty",
+    "severity": "error",
+    "min_len": 1
+  },
+  {
+    "id": 23,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "SubscriptionOptions.QoS",
+    "packet": "SUBSCRIBE",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "0 <= SubscriptionOptions.QoS <= 2",
+    "severity": "error",
+    "min": 0,
+    "max": 2
+  },
+  {
+    "id": 24,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "TopicFilters",
+    "packet": "UNSUBSCRIBE",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "UNSUBSCRIBE payload contains >= 1 topic filter",
+    "severity": "error",
+    "min_len": 1
+  },
+  {
+    "id": 25,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "PacketIdentifier",
+    "packet": null,
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PacketIdentifier != 0",
+    "severity": "error",
+    "min": 1
+  },
+  {
+    "id": 26,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "PacketIdentifier",
+    "packet": null,
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PacketIdentifier <= 65535",
+    "severity": "error",
+    "max": 65535
+  },
+  {
+    "id": 27,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "UTF-8 String",
+    "packet": null,
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "UTF-8 strings must not contain U+0000",
+    "severity": "warning",
+    "pattern": "^[^\\x00]*$"
+  },
+  {
+    "id": 28,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "Property Length",
+    "packet": null,
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "property length equals encoded property bytes",
+    "severity": "warning"
+  },
+  {
+    "id": 29,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "Reserved",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT.Reserved == 0",
+    "severity": "error",
+    "enum": [
+      0
+    ]
+  },
+  {
+    "id": 30,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "WillRetain",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT.WillFlag == 0 -> WillRetain == 0",
+    "severity": "error",
+    "when": {
+      "field": "WillFlag",
+      "op": "==",
+      "value": 0
+    },
+    "expect": {
+      "field": "WillRetain",
+      "state": "absent_or_zero"
+    }
+  },
+  {
+    "id": 31,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "PasswordFlag",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1"
+    ],
+    "rule": "v3.1.1: PasswordFlag == 1 -> UserNameFlag == 1",
+    "severity": "error",
+    "when": {
+      "field": "PasswordFlag",
+      "op": "==",
+      "value": 1
+    },
+    "expect": {
+      "field": "UserNameFlag",
+      "state": "equals",
+      "value": 1
+    }
+  },
+  {
+    "id": 32,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "MaximumPacketSize",
+    "packet": "CONNECT",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "MaximumPacketSize > 0",
+    "severity": "error",
+    "min": 1
+  },
+  {
+    "id": 33,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "SubscriptionIdentifier",
+    "packet": null,
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "SubscriptionIdentifier only in SUBSCRIBE/PUBLISH",
+    "severity": "warning"
+  },
+  {
+    "id": 34,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "SUBSCRIBE.Flags",
+    "packet": "SUBSCRIBE",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "SUBSCRIBE fixed header flags == 0b0010",
+    "severity": "warning"
+  },
+  {
+    "id": 35,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "UNSUBSCRIBE.Flags",
+    "packet": "UNSUBSCRIBE",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "UNSUBSCRIBE fixed header flags == 0b0010",
+    "severity": "warning"
+  },
+  {
+    "id": 36,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "PUBREL.Flags",
+    "packet": "PUBREL",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBREL fixed header flags == 0b0010",
+    "severity": "warning"
+  },
+  {
+    "id": 37,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "DISCONNECT.Payload",
+    "packet": "DISCONNECT",
+    "versions": [
+      "v3.1.1"
+    ],
+    "rule": "MQTT v3.1.1 DISCONNECT has no payload",
+    "severity": "warning"
+  },
+  {
+    "id": 38,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "PINGREQ.Payload",
+    "packet": "PINGREQ",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PINGREQ has no payload",
+    "severity": "warning"
+  },
+  {
+    "id": 39,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "PINGRESP.Payload",
+    "packet": "PINGRESP",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PINGRESP has no payload",
+    "severity": "warning"
+  },
+  {
+    "id": 40,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "AUTH",
+    "packet": "AUTH",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "AUTH only exists in MQTT v5.0",
+    "severity": "warning"
+  },
+  {
+    "id": 41,
+    "scope": "packet",
+    "type": "data_representation",
+    "object": "CONNACK direction",
+    "packet": "CONNACK",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNACK is server-to-client only",
+    "severity": "warning"
+  },
+  {
+    "id": 42,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "ReasonCode",
+    "packet": null,
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "ReasonCode must belong to the packet-specific set",
+    "severity": "warning",
+    "enum": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      16,
+      17,
+      18,
+      19,
+      24,
+      25,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162
+    ]
+  },
+  {
+    "id": 43,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "ResponseTopic",
+    "packet": "PUBLISH",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "ResponseTopic must not contain wildcards",
+    "severity": "error",
+    "pattern": "^[^+#]*$"
+  },
+  {
+    "id": 44,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "ResponseTopic",
+    "packet": "PUBLISH",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "CorrelationData present -> ResponseTopic present",
+    "severity": "error",
+    "when": {
+      "field": "CorrelationData",
+      "op": "exists",
+      "value": true
+    },
+    "expect": {
+      "field": "ResponseTopic",
+      "state": "present"
+    }
+  },
+  {
+    "id": 45,
+    "scope": "packet",
+    "type": "field_existence",
+    "object": "AuthenticationMethod",
+    "packet": "CONNECT",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "AuthenticationData present -> AuthenticationMethod present",
+    "severity": "error",
+    "when": {
+      "field": "AuthenticationData",
+      "op": "exists",
+      "value": true
+    },
+    "expect": {
+      "field": "AuthenticationMethod",
+      "state": "present"
+    }
+  },
+  {
+    "id": 46,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "SubscriptionIdentifier",
+    "packet": "PUBLISH",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "SubscriptionIdentifier >= 1",
+    "severity": "error",
+    "min": 1
+  },
+  {
+    "id": 47,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "MaximumPacketSize",
+    "packet": "CONNECT",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "MaximumPacketSize <= 0xFFFFFFFF",
+    "severity": "error",
+    "max": 4294967295
+  },
+  {
+    "id": 48,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "SessionExpiryInterval",
+    "packet": "CONNECT",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "SessionExpiryInterval <= 0xFFFFFFFF",
+    "severity": "error",
+    "max": 4294967295
+  },
+  {
+    "id": 49,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "PayloadFormatIndicator",
+    "packet": "PUBLISH",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "PayloadFormatIndicator in {0,1}",
+    "severity": "error",
+    "enum": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": 50,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "MessageExpiryInterval",
+    "packet": "PUBLISH",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "MessageExpiryInterval <= 0xFFFFFFFF",
+    "severity": "error",
+    "max": 4294967295
+  },
+  {
+    "id": 51,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "SharedSubscription",
+    "packet": "SUBSCRIBE",
+    "versions": [
+      "v5.0"
+    ],
+    "rule": "shared subscription must be $share/{group}/{filter}",
+    "severity": "warning",
+    "pattern": "^\\$share/[^/+#]+/.+$"
+  },
+  {
+    "id": 52,
+    "scope": "packet",
+    "type": "value_constraint",
+    "object": "ClientID",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "len(ClientID) <= 65535",
+    "severity": "error",
+    "max_len": 65535
+  },
+  {
+    "id": 4,
+    "scope": "session",
+    "type": "order",
+    "object": "PUBLISH",
+    "packet": "PUBLISH",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT must precede PUBLISH",
+    "severity": "error",
+    "expect": {
+      "after": [
+        "CONNECT"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "scope": "session",
+    "type": "resource",
+    "object": "PacketIdentifier",
+    "packet": "PUBLISH",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBLISH.QoS > 0 -> PacketIdentifier present and non-zero",
+    "severity": "error",
+    "when": {
+      "field": "QoS",
+      "op": ">",
+      "value": 0
+    },
+    "expect": {
+      "field": "PacketIdentifier",
+      "state": "present_nonzero"
+    }
+  },
+  {
+    "id": 53,
+    "scope": "session",
+    "type": "order",
+    "object": "CONNECT",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT is the first packet of a session",
+    "severity": "error",
+    "expect": {
+      "first": true
+    }
+  },
+  {
+    "id": 54,
+    "scope": "session",
+    "type": "order",
+    "object": "SUBSCRIBE",
+    "packet": "SUBSCRIBE",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT must precede SUBSCRIBE",
+    "severity": "error",
+    "expect": {
+      "after": [
+        "CONNECT"
+      ]
+    }
+  },
+  {
+    "id": 55,
+    "scope": "session",
+    "type": "order",
+    "object": "PUBACK",
+    "packet": "PUBACK",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBACK must follow a QoS 1 PUBLISH",
+    "severity": "error",
+    "expect": {
+      "after": [
+        "PUBLISH"
+      ]
+    }
+  },
+  {
+    "id": 56,
+    "scope": "session",
+    "type": "order",
+    "object": "PUBREC",
+    "packet": "PUBREC",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBREC must follow a QoS 2 PUBLISH",
+    "severity": "error",
+    "expect": {
+      "after": [
+        "PUBLISH"
+      ]
+    }
+  },
+  {
+    "id": 57,
+    "scope": "session",
+    "type": "order",
+    "object": "PUBREL",
+    "packet": "PUBREL",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBREL must follow PUBREC",
+    "severity": "error",
+    "expect": {
+      "after": [
+        "PUBREC"
+      ]
+    }
+  },
+  {
+    "id": 58,
+    "scope": "session",
+    "type": "order",
+    "object": "PUBCOMP",
+    "packet": "PUBCOMP",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PUBCOMP must follow PUBREL",
+    "severity": "error",
+    "expect": {
+      "after": [
+        "PUBREL"
+      ]
+    }
+  },
+  {
+    "id": 59,
+    "scope": "session",
+    "type": "order",
+    "object": "DISCONNECT",
+    "packet": "DISCONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "DISCONNECT is the last packet of a session",
+    "severity": "error",
+    "expect": {
+      "last": true
+    }
+  },
+  {
+    "id": 60,
+    "scope": "session",
+    "type": "order",
+    "object": "CONNECT",
+    "packet": "CONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "a session must contain exactly one CONNECT",
+    "severity": "error",
+    "expect": {
+      "max_occurrences": 1
+    }
+  },
+  {
+    "id": 61,
+    "scope": "session",
+    "type": "resource",
+    "object": "PacketIdentifier",
+    "packet": "PUBLISH",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "PacketIdentifier must be unique among in-flight PUBLISH packets",
+    "severity": "error",
+    "expect": {
+      "unique": true
+    }
+  },
+  {
+    "id": 62,
+    "scope": "session",
+    "type": "order",
+    "object": "PINGREQ",
+    "packet": "PINGREQ",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "CONNECT must precede PINGREQ",
+    "severity": "error",
+    "expect": {
+      "after": [
+        "CONNECT"
+      ]
+    }
+  },
+  {
+    "id": 63,
+    "scope": "session",
+    "type": "order",
+    "object": "DISCONNECT",
+    "packet": "DISCONNECT",
+    "versions": [
+      "v3.1.1",
+      "v5.0"
+    ],
+    "rule": "DISCONNECT must appear at most once",
+    "severity": "error",
+    "expect": {
+      "max_occurrences": 1
+    }
+  }
+]

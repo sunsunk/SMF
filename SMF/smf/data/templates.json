@@ -1,0 +1,2439 @@
+{
+  "v3.1.1/CONNECT": {
+    "packetType": "CONNECT",
+    "version": "v3.1.1",
+    "controlPacketType": 1,
+    "description": "客户端请求连接服务端",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0001",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "ProtocolName": {
+        "name": "ProtocolName",
+        "type": "UTF-8 String",
+        "value": "MQTT",
+        "description": "协议名，固定为 MQTT"
+      },
+      "ProtocolVersion": {
+        "name": "ProtocolVersion",
+        "type": "Byte",
+        "value": 4,
+        "description": "协议版本号"
+      },
+      "ConnectFlags": {
+        "name": "ConnectFlags",
+        "type": "Bitfield",
+        "value": "Any",
+        "dependency": "15",
+        "description": "连接标志位，决定后续字段的存在性",
+        "fields": {
+          "UserNameFlag": {
+            "name": "UserNameFlag",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "dependency": "9"
+          },
+          "PasswordFlag": {
+            "name": "PasswordFlag",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "dependency": "1"
+          },
+          "WillRetain": {
+            "name": "WillRetain",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "WillQoS": {
+            "name": "WillQoS",
+            "type": "Bit",
+            "value": "Any",
+            "range": [
+              0,
+              2
+            ],
+            "dependency": "10"
+          },
+          "WillFlag": {
+            "name": "WillFlag",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "CleanStart": {
+            "name": "CleanStart",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "Reserved": {
+            "name": "Reserved",
+            "type": "Bit",
+            "value": 0,
+            "enum": [
+              0
+            ]
+          }
+        }
+      },
+      "KeepAlive": {
+        "name": "KeepAlive",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          0,
+          65535
+        ]
+      }
+    },
+    "Payload": {
+      "ClientID": {
+        "name": "ClientID",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "description": "客户端标识"
+      },
+      "WillTopic": {
+        "name": "WillTopic",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "dependency": "6",
+        "required": false,
+        "description": "遗嘱主题，WillFlag=1 时存在"
+      },
+      "WillPayload": {
+        "name": "WillPayload",
+        "type": "Binary Data",
+        "value": "Any",
+        "dependency": "7",
+        "required": false,
+        "description": "遗嘱消息，WillFlag=1 时存在"
+      },
+      "UserName": {
+        "name": "UserName",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "dependency": "9",
+        "required": false,
+        "description": "用户名，UserNameFlag=1 时存在"
+      },
+      "Password": {
+        "name": "Password",
+        "type": "Binary Data",
+        "value": "Any",
+        "dependency": "1",
+        "required": false,
+        "description": "密码，PasswordFlag=1 时存在"
+      }
+    }
+  },
+  "v3.1.1/CONNACK": {
+    "packetType": "CONNACK",
+    "version": "v3.1.1",
+    "controlPacketType": 2,
+    "description": "连接确认报文",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "ConnectAcknowledgeFlags": {
+        "name": "ConnectAcknowledgeFlags",
+        "type": "Bitfield",
+        "value": "Any",
+        "fields": {
+          "SessionPresent": {
+            "name": "SessionPresent",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "Reserved": {
+            "name": "Reserved",
+            "type": "Bit",
+            "value": 0,
+            "enum": [
+              0
+            ]
+          }
+        }
+      },
+      "ReasonCode": {
+        "name": "ReasonCode",
+        "type": "Byte",
+        "value": "Any",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          140,
+          144,
+          149,
+          151,
+          153,
+          154,
+          155,
+          156,
+          157,
+          159
+        ]
+      }
+    },
+    "Payload": {}
+  },
+  "v3.1.1/PUBLISH": {
+    "packetType": "PUBLISH",
+    "version": "v3.1.1",
+    "controlPacketType": 3,
+    "description": "发布消息",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0011",
+        "dependency": "3"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bitfield",
+        "value": "Any",
+        "dependency": "3",
+        "fields": {
+          "DUP": {
+            "name": "DUP",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "dependency": "19",
+            "description": "重复投递标志"
+          },
+          "QoS": {
+            "name": "QoS",
+            "type": "Bit",
+            "value": "Any",
+            "range": [
+              0,
+              2
+            ],
+            "dependency": "11",
+            "description": "服务质量等级"
+          },
+          "Retain": {
+            "name": "Retain",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "保留消息标志"
+          }
+        }
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ]
+      }
+    },
+    "VariableHeader": {
+      "TopicName": {
+        "name": "TopicName",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "description": "发布主题，不得包含通配符"
+      },
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ],
+        "dependency": "5",
+        "required": false,
+        "description": "QoS>0 时存在"
+      }
+    },
+    "Payload": {
+      "Payload": {
+        "name": "Payload",
+        "type": "Binary Data",
+        "value": "Any",
+        "description": "应用消息内容"
+      }
+    }
+  },
+  "v3.1.1/PUBACK": {
+    "packetType": "PUBACK",
+    "version": "v3.1.1",
+    "controlPacketType": 4,
+    "description": "QoS 1 消息确认",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0100",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {}
+  },
+  "v3.1.1/PUBREC": {
+    "packetType": "PUBREC",
+    "version": "v3.1.1",
+    "controlPacketType": 5,
+    "description": "QoS 2 消息收到",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0101",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {}
+  },
+  "v3.1.1/PUBREL": {
+    "packetType": "PUBREL",
+    "version": "v3.1.1",
+    "controlPacketType": 6,
+    "description": "QoS 2 消息释放",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0110",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {}
+  },
+  "v3.1.1/PUBCOMP": {
+    "packetType": "PUBCOMP",
+    "version": "v3.1.1",
+    "controlPacketType": 7,
+    "description": "QoS 2 消息完成",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0111",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {}
+  },
+  "v3.1.1/SUBSCRIBE": {
+    "packetType": "SUBSCRIBE",
+    "version": "v3.1.1",
+    "controlPacketType": 8,
+    "description": "客户端订阅请求",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1000",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {
+      "Subscriptions": {
+        "name": "Subscriptions",
+        "type": "List<Subscription>",
+        "value": "Any",
+        "min": 1,
+        "max": 8,
+        "fields": {
+          "TopicFilter": {
+            "name": "TopicFilter",
+            "type": "UTF-8 String",
+            "value": "Any"
+          },
+          "SubscriptionOptions": {
+            "name": "SubscriptionOptions",
+            "type": "Bitfield",
+            "value": "Any",
+            "fields": {
+              "QoS": {
+                "name": "QoS",
+                "type": "Bit",
+                "value": "Any",
+                "range": [
+                  0,
+                  2
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "v3.1.1/SUBACK": {
+    "packetType": "SUBACK",
+    "version": "v3.1.1",
+    "controlPacketType": 9,
+    "description": "订阅确认",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1001",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {
+      "ReasonCodes": {
+        "name": "ReasonCodes",
+        "type": "List<Byte>",
+        "value": "Any",
+        "min": 1,
+        "max": 8,
+        "enum": [
+          0,
+          1,
+          2,
+          128,
+          131,
+          135,
+          143,
+          145,
+          151,
+          158,
+          161,
+          162
+        ]
+      }
+    }
+  },
+  "v3.1.1/UNSUBSCRIBE": {
+    "packetType": "UNSUBSCRIBE",
+    "version": "v3.1.1",
+    "controlPacketType": 10,
+    "description": "取消订阅请求",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1010",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {
+      "TopicFilters": {
+        "name": "TopicFilters",
+        "type": "List<UTF-8 String>",
+        "value": "Any",
+        "min": 1,
+        "max": 8
+      }
+    }
+  },
+  "v3.1.1/UNSUBACK": {
+    "packetType": "UNSUBACK",
+    "version": "v3.1.1",
+    "controlPacketType": 11,
+    "description": "取消订阅确认",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1011",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      }
+    },
+    "Payload": {}
+  },
+  "v3.1.1/DISCONNECT": {
+    "packetType": "DISCONNECT",
+    "version": "v3.1.1",
+    "controlPacketType": 14,
+    "description": "断开连接",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1110",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {},
+    "Payload": {}
+  },
+  "v5.0/CONNECT": {
+    "packetType": "CONNECT",
+    "version": "v5.0",
+    "controlPacketType": 1,
+    "description": "客户端请求连接服务端",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0001",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "ProtocolName": {
+        "name": "ProtocolName",
+        "type": "UTF-8 String",
+        "value": "MQTT",
+        "description": "协议名，固定为 MQTT"
+      },
+      "ProtocolVersion": {
+        "name": "ProtocolVersion",
+        "type": "Byte",
+        "value": 5,
+        "description": "协议版本号"
+      },
+      "ConnectFlags": {
+        "name": "ConnectFlags",
+        "type": "Bitfield",
+        "value": "Any",
+        "dependency": "15",
+        "description": "连接标志位，决定后续字段的存在性",
+        "fields": {
+          "UserNameFlag": {
+            "name": "UserNameFlag",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "dependency": "9"
+          },
+          "PasswordFlag": {
+            "name": "PasswordFlag",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "dependency": "1"
+          },
+          "WillRetain": {
+            "name": "WillRetain",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "WillQoS": {
+            "name": "WillQoS",
+            "type": "Bit",
+            "value": "Any",
+            "range": [
+              0,
+              2
+            ],
+            "dependency": "10"
+          },
+          "WillFlag": {
+            "name": "WillFlag",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "CleanStart": {
+            "name": "CleanStart",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "Reserved": {
+            "name": "Reserved",
+            "type": "Bit",
+            "value": 0,
+            "enum": [
+              0
+            ]
+          }
+        }
+      },
+      "KeepAlive": {
+        "name": "KeepAlive",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          0,
+          65535
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "description": "CONNECT 属性集",
+        "fields": {
+          "SessionExpiryInterval": {
+            "name": "SessionExpiryInterval",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              4294967295
+            ]
+          },
+          "ReceiveMaximum": {
+            "name": "ReceiveMaximum",
+            "type": "Two Byte Integer",
+            "value": "Any",
+            "range": [
+              1,
+              65535
+            ]
+          },
+          "MaximumPacketSize": {
+            "name": "MaximumPacketSize",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              1,
+              4294967295
+            ]
+          },
+          "TopicAliasMaximum": {
+            "name": "TopicAliasMaximum",
+            "type": "Two Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              65535
+            ]
+          },
+          "RequestResponseInformation": {
+            "name": "RequestResponseInformation",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "RequestProblemInformation": {
+            "name": "RequestProblemInformation",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          },
+          "AuthenticationMethod": {
+            "name": "AuthenticationMethod",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "AuthenticationData": {
+            "name": "AuthenticationData",
+            "type": "Binary Data",
+            "value": "Any",
+            "required": false
+          }
+        }
+      }
+    },
+    "Payload": {
+      "ClientID": {
+        "name": "ClientID",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "description": "客户端标识"
+      },
+      "WillProperties": {
+        "name": "WillProperties",
+        "type": "PropertySet",
+        "value": "Any",
+        "dependency": "8",
+        "required": false,
+        "fields": {
+          "WillDelayInterval": {
+            "name": "WillDelayInterval",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              4294967295
+            ]
+          },
+          "PayloadFormatIndicator": {
+            "name": "PayloadFormatIndicator",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "MessageExpiryInterval": {
+            "name": "MessageExpiryInterval",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              4294967295
+            ]
+          },
+          "ContentType": {
+            "name": "ContentType",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "ResponseTopic": {
+            "name": "ResponseTopic",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "CorrelationData": {
+            "name": "CorrelationData",
+            "type": "Binary Data",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      },
+      "WillTopic": {
+        "name": "WillTopic",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "dependency": "6",
+        "required": false,
+        "description": "遗嘱主题，WillFlag=1 时存在"
+      },
+      "WillPayload": {
+        "name": "WillPayload",
+        "type": "Binary Data",
+        "value": "Any",
+        "dependency": "7",
+        "required": false,
+        "description": "遗嘱消息，WillFlag=1 时存在"
+      },
+      "UserName": {
+        "name": "UserName",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "dependency": "9",
+        "required": false,
+        "description": "用户名，UserNameFlag=1 时存在"
+      },
+      "Password": {
+        "name": "Password",
+        "type": "Binary Data",
+        "value": "Any",
+        "dependency": "1",
+        "required": false,
+        "description": "密码，PasswordFlag=1 时存在"
+      }
+    }
+  },
+  "v5.0/CONNACK": {
+    "packetType": "CONNACK",
+    "version": "v5.0",
+    "controlPacketType": 2,
+    "description": "连接确认报文",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "ConnectAcknowledgeFlags": {
+        "name": "ConnectAcknowledgeFlags",
+        "type": "Bitfield",
+        "value": "Any",
+        "fields": {
+          "SessionPresent": {
+            "name": "SessionPresent",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "Reserved": {
+            "name": "Reserved",
+            "type": "Bit",
+            "value": 0,
+            "enum": [
+              0
+            ]
+          }
+        }
+      },
+      "ReasonCode": {
+        "name": "ReasonCode",
+        "type": "Byte",
+        "value": "Any",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          140,
+          144,
+          149,
+          151,
+          153,
+          154,
+          155,
+          156,
+          157,
+          159
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "SessionExpiryInterval": {
+            "name": "SessionExpiryInterval",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              4294967295
+            ]
+          },
+          "ReceiveMaximum": {
+            "name": "ReceiveMaximum",
+            "type": "Two Byte Integer",
+            "value": "Any",
+            "range": [
+              1,
+              65535
+            ]
+          },
+          "MaximumQoS": {
+            "name": "MaximumQoS",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "RetainAvailable": {
+            "name": "RetainAvailable",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "MaximumPacketSize": {
+            "name": "MaximumPacketSize",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              1,
+              4294967295
+            ]
+          },
+          "AssignedClientIdentifier": {
+            "name": "AssignedClientIdentifier",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "TopicAliasMaximum": {
+            "name": "TopicAliasMaximum",
+            "type": "Two Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              65535
+            ]
+          },
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          },
+          "WildcardSubscriptionAvailable": {
+            "name": "WildcardSubscriptionAvailable",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "SubscriptionIdentifierAvailable": {
+            "name": "SubscriptionIdentifierAvailable",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "SharedSubscriptionAvailable": {
+            "name": "SharedSubscriptionAvailable",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "ServerKeepAlive": {
+            "name": "ServerKeepAlive",
+            "type": "Two Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              65535
+            ]
+          },
+          "ResponseInformation": {
+            "name": "ResponseInformation",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "ServerReference": {
+            "name": "ServerReference",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "AuthenticationMethod": {
+            "name": "AuthenticationMethod",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "AuthenticationData": {
+            "name": "AuthenticationData",
+            "type": "Binary Data",
+            "value": "Any",
+            "required": false
+          }
+        }
+      }
+    },
+    "Payload": {}
+  },
+  "v5.0/PUBLISH": {
+    "packetType": "PUBLISH",
+    "version": "v5.0",
+    "controlPacketType": 3,
+    "description": "发布消息",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0011",
+        "dependency": "3"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bitfield",
+        "value": "Any",
+        "dependency": "3",
+        "fields": {
+          "DUP": {
+            "name": "DUP",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "dependency": "19",
+            "description": "重复投递标志"
+          },
+          "QoS": {
+            "name": "QoS",
+            "type": "Bit",
+            "value": "Any",
+            "range": [
+              0,
+              2
+            ],
+            "dependency": "11",
+            "description": "服务质量等级"
+          },
+          "Retain": {
+            "name": "Retain",
+            "type": "Bit",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "保留消息标志"
+          }
+        }
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ]
+      }
+    },
+    "VariableHeader": {
+      "TopicName": {
+        "name": "TopicName",
+        "type": "UTF-8 String",
+        "value": "Any",
+        "description": "发布主题，不得包含通配符"
+      },
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ],
+        "dependency": "5",
+        "required": false,
+        "description": "QoS>0 时存在"
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "PayloadFormatIndicator": {
+            "name": "PayloadFormatIndicator",
+            "type": "Byte",
+            "value": "Any",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "MessageExpiryInterval": {
+            "name": "MessageExpiryInterval",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              4294967295
+            ]
+          },
+          "TopicAlias": {
+            "name": "TopicAlias",
+            "type": "Two Byte Integer",
+            "value": "Any",
+            "range": [
+              1,
+              65535
+            ]
+          },
+          "ResponseTopic": {
+            "name": "ResponseTopic",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "CorrelationData": {
+            "name": "CorrelationData",
+            "type": "Binary Data",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          },
+          "SubscriptionIdentifier": {
+            "name": "SubscriptionIdentifier",
+            "type": "Variable Byte Integer",
+            "value": "Any",
+            "range": [
+              1,
+              268435455
+            ],
+            "dependency": "46",
+            "repeatable": true
+          },
+          "ContentType": {
+            "name": "ContentType",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          }
+        }
+      }
+    },
+    "Payload": {
+      "Payload": {
+        "name": "Payload",
+        "type": "Binary Data",
+        "value": "Any",
+        "description": "应用消息内容"
+      }
+    }
+  },
+  "v5.0/PUBACK": {
+    "packetType": "PUBACK",
+    "version": "v5.0",
+    "controlPacketType": 4,
+    "description": "QoS 1 消息确认",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0100",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "ReasonCode": [
+        {
+          "name": "ReasonCode",
+          "type": "Byte",
+          "value": "Any",
+          "enum": [
+            0,
+            16,
+            17,
+            18,
+            19,
+            128,
+            131,
+            135,
+            145,
+            151,
+            153
+          ]
+        }
+      ],
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {}
+  },
+  "v5.0/PUBREC": {
+    "packetType": "PUBREC",
+    "version": "v5.0",
+    "controlPacketType": 5,
+    "description": "QoS 2 消息收到",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0101",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "ReasonCode": [
+        {
+          "name": "ReasonCode",
+          "type": "Byte",
+          "value": "Any",
+          "enum": [
+            0,
+            16,
+            17,
+            18,
+            19,
+            128,
+            131,
+            135,
+            145,
+            151,
+            153
+          ]
+        }
+      ],
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {}
+  },
+  "v5.0/PUBREL": {
+    "packetType": "PUBREL",
+    "version": "v5.0",
+    "controlPacketType": 6,
+    "description": "QoS 2 消息释放",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0110",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "ReasonCode": [
+        {
+          "name": "ReasonCode",
+          "type": "Byte",
+          "value": "Any",
+          "enum": [
+            0,
+            16,
+            17,
+            18,
+            19,
+            128,
+            131,
+            135,
+            145,
+            151,
+            153
+          ]
+        }
+      ],
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {}
+  },
+  "v5.0/PUBCOMP": {
+    "packetType": "PUBCOMP",
+    "version": "v5.0",
+    "controlPacketType": 7,
+    "description": "QoS 2 消息完成",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "0111",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "ReasonCode": [
+        {
+          "name": "ReasonCode",
+          "type": "Byte",
+          "value": "Any",
+          "enum": [
+            0,
+            16,
+            17,
+            18,
+            19,
+            128,
+            131,
+            135,
+            145,
+            151,
+            153
+          ]
+        }
+      ],
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {}
+  },
+  "v5.0/SUBSCRIBE": {
+    "packetType": "SUBSCRIBE",
+    "version": "v5.0",
+    "controlPacketType": 8,
+    "description": "客户端订阅请求",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1000",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "SubscriptionIdentifier": {
+            "name": "SubscriptionIdentifier",
+            "type": "Variable Byte Integer",
+            "value": "Any",
+            "range": [
+              1,
+              268435455
+            ],
+            "dependency": "2"
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {
+      "Subscriptions": {
+        "name": "Subscriptions",
+        "type": "List<Subscription>",
+        "value": "Any",
+        "min": 1,
+        "max": 8,
+        "fields": {
+          "TopicFilter": {
+            "name": "TopicFilter",
+            "type": "UTF-8 String",
+            "value": "Any"
+          },
+          "SubscriptionOptions": {
+            "name": "SubscriptionOptions",
+            "type": "Bitfield",
+            "value": "Any",
+            "fields": {
+              "QoS": {
+                "name": "QoS",
+                "type": "Bit",
+                "value": "Any",
+                "range": [
+                  0,
+                  2
+                ]
+              },
+              "NoLocal": {
+                "name": "NoLocal",
+                "type": "Bit",
+                "value": "Any",
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "RetainAsPublished": {
+                "name": "RetainAsPublished",
+                "type": "Bit",
+                "value": "Any",
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "RetainHandling": {
+                "name": "RetainHandling",
+                "type": "Bit",
+                "value": "Any",
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "v5.0/SUBACK": {
+    "packetType": "SUBACK",
+    "version": "v5.0",
+    "controlPacketType": 9,
+    "description": "订阅确认",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1001",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {
+      "ReasonCodes": {
+        "name": "ReasonCodes",
+        "type": "List<Byte>",
+        "value": "Any",
+        "min": 1,
+        "max": 8,
+        "enum": [
+          0,
+          1,
+          2,
+          128,
+          131,
+          135,
+          143,
+          145,
+          151,
+          158,
+          161,
+          162
+        ]
+      }
+    }
+  },
+  "v5.0/UNSUBSCRIBE": {
+    "packetType": "UNSUBSCRIBE",
+    "version": "v5.0",
+    "controlPacketType": 10,
+    "description": "取消订阅请求",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1010",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0010",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {
+      "TopicFilters": {
+        "name": "TopicFilters",
+        "type": "List<UTF-8 String>",
+        "value": "Any",
+        "min": 1,
+        "max": 8
+      }
+    }
+  },
+  "v5.0/UNSUBACK": {
+    "packetType": "UNSUBACK",
+    "version": "v5.0",
+    "controlPacketType": 11,
+    "description": "取消订阅确认",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1011",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "PacketIdentifier": {
+        "name": "PacketIdentifier",
+        "type": "Two Byte Integer",
+        "value": "Any",
+        "range": [
+          1,
+          65535
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {
+      "ReasonCodes": {
+        "name": "ReasonCodes",
+        "type": "List<Byte>",
+        "value": "Any",
+        "min": 1,
+        "max": 8,
+        "enum": [
+          0,
+          17,
+          128,
+          131,
+          135,
+          145
+        ]
+      }
+    }
+  },
+  "v5.0/DISCONNECT": {
+    "packetType": "DISCONNECT",
+    "version": "v5.0",
+    "controlPacketType": 14,
+    "description": "断开连接",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1110",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "ReasonCode": {
+        "name": "ReasonCode",
+        "type": "Byte",
+        "value": "Any",
+        "enum": [
+          0,
+          4,
+          128,
+          129,
+          130,
+          131,
+          135,
+          137,
+          139,
+          141,
+          142,
+          143,
+          144,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "SessionExpiryInterval": {
+            "name": "SessionExpiryInterval",
+            "type": "Four Byte Integer",
+            "value": "Any",
+            "range": [
+              0,
+              4294967295
+            ]
+          },
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          },
+          "ServerReference": {
+            "name": "ServerReference",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          }
+        }
+      }
+    },
+    "Payload": {}
+  },
+  "*/PINGREQ": {
+    "packetType": "PINGREQ",
+    "version": "v5.0",
+    "controlPacketType": 12,
+    "description": "心跳请求",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1100",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {},
+    "Payload": {}
+  },
+  "*/PINGRESP": {
+    "packetType": "PINGRESP",
+    "version": "v5.0",
+    "controlPacketType": 13,
+    "description": "心跳响应",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1101",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {},
+    "Payload": {}
+  },
+  "v5.0/AUTH": {
+    "packetType": "AUTH",
+    "version": "v5.0",
+    "controlPacketType": 15,
+    "description": "认证交换（MQTT v5.0 特有）",
+    "FixedHeader": {
+      "PacketType": {
+        "name": "PacketType",
+        "type": "Bit",
+        "value": "1111",
+        "dependency": "3",
+        "description": "控制报文类型，固定值"
+      },
+      "Flags": {
+        "name": "Flags",
+        "type": "Bit",
+        "value": "0000",
+        "dependency": "3",
+        "description": "固定报头标志位"
+      },
+      "RemainingLength": {
+        "name": "RemainingLength",
+        "type": "VariableByteInteger",
+        "value": "Any",
+        "range": [
+          0,
+          268435455
+        ],
+        "description": "可变报头与有效载荷的总长度，变长编码"
+      }
+    },
+    "VariableHeader": {
+      "ReasonCode": {
+        "name": "ReasonCode",
+        "type": "Byte",
+        "value": "Any",
+        "enum": [
+          0,
+          24,
+          25
+        ]
+      },
+      "Properties": {
+        "name": "Properties",
+        "type": "PropertySet",
+        "value": "Any",
+        "fields": {
+          "AuthenticationMethod": {
+            "name": "AuthenticationMethod",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "AuthenticationData": {
+            "name": "AuthenticationData",
+            "type": "Binary Data",
+            "value": "Any",
+            "required": false
+          },
+          "ReasonString": {
+            "name": "ReasonString",
+            "type": "UTF-8 String",
+            "value": "Any",
+            "required": false
+          },
+          "UserProperty": {
+            "name": "UserProperty",
+            "type": "UTF-8 String Pair",
+            "value": "Any",
+            "repeatable": true
+          }
+        }
+      }
+    },
+    "Payload": {}
+  }
+}

@@ -1,0 +1,9 @@
+# SMF has no mandatory third-party dependencies: it only uses the Python
+# standard library (Python 3.10+).
+#
+# Optional, for a more precise cross-platform resource monitor:
+# psutil>=5.9
+#
+# Redis is optional too: smf/engine/sync.py contains a dependency-free RESP
+# client.  Install/run a Redis server only when cross-process topic
+# synchronization is needed.
